@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-15T18:50:00Z",
+ "savedAt": "2026-12-15T21:17:00Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -242,7 +242,7 @@
     "rows": [
      [
       "20261213215053",
-      "In this town, everyone has a star. Catch it, or be forgotten. \u2b50 What was in Mom's jar?",
+      "In this town, everyone has a star. Catch it, or be forgotten. ⭐ What was in Mom's jar?",
       "1998",
       "70.3",
       "33.258",
@@ -258,7 +258,7 @@
      ],
      [
       "20261213123251",
-      "In my town, the lost and found gets your things before you lose them. \ud83d\udfe1",
+      "In my town, the lost and found gets your things before you lose them. 🟡",
       "2619",
       "75.2",
       "29.158",
@@ -266,7 +266,7 @@
      ],
      [
       "20261212200622",
-      "In my town, a rope hangs from the sky. Nobody knows what holds it. \ud83e\udea2\u2601\ufe0f",
+      "In my town, a rope hangs from the sky. Nobody knows what holds it. 🪢☁️",
       "2651",
       "72.7",
       "29.852",
@@ -274,7 +274,7 @@
      ],
      [
       "20261212190954",
-      "In my town, the bread only rises if you tell the truth. \ud83c\udf5e",
+      "In my town, the bread only rises if you tell the truth. 🍞",
       "2177",
       "67.4",
       "22.811",
@@ -282,7 +282,7 @@
      ],
      [
       "20261212181051",
-      "Every class photo in my town has one extra kid. \ud83d\udcf8",
+      "Every class photo in my town has one extra kid. 📸",
       "2627",
       "77.1",
       "25.949",
@@ -290,7 +290,7 @@
      ],
      [
       "20261212151037",
-      "The lighthouse in my town doesn't guide ships. It counts people. \ud83d\udd14 412 of us. Last Friday, it rang 413.",
+      "The lighthouse in my town doesn't guide ships. It counts people. 🔔 412 of us. Last Friday, it rang 413.",
       "1985",
       "68.7",
       "29.902",
@@ -323,7 +323,7 @@
     "rows": [
      [
       "20261213214916",
-      "In this town, never open Mom's jar \u2b50",
+      "In this town, never open Mom's jar ⭐",
       "52",
       "125",
       "4",
@@ -341,7 +341,7 @@
      ],
      [
       "20261213123139",
-      "the lost and found in my town knows what you'll lose next \ud83d\udfe1 did you see her at the window?",
+      "the lost and found in my town knows what you'll lose next 🟡 did you see her at the window?",
       "50",
       "137",
       "3",
@@ -350,7 +350,7 @@
      ],
      [
       "20261212200310",
-      "we climbed the rope in the sky. there was a whole town up there \ud83e\udea2 wait for the ending",
+      "we climbed the rope in the sky. there was a whole town up there 🪢 wait for the ending",
       "41",
       "150",
       "2",
@@ -359,7 +359,7 @@
      ],
      [
       "20261212190817",
-      "the bread in my town knows when you're lying \ud83c\udf5e wait for what the mayor says",
+      "the bread in my town knows when you're lying 🍞 wait for what the mayor says",
       "44",
       "167",
       "7",
@@ -368,7 +368,7 @@
      ],
      [
       "20261212180424",
-      "every class photo in my town has one extra kid \ud83d\udcf8 look at the window at the end",
+      "every class photo in my town has one extra kid 📸 look at the window at the end",
       "46",
       "417",
       "19",
@@ -377,7 +377,7 @@
      ],
      [
       "20261212150814",
-      "412 people live in my town. the bell rang 413 times. \ud83d\udd14 wait for the last ring",
+      "412 people live in my town. the bell rang 413 times. 🔔 wait for the last ring",
       "60",
       "436",
       "7",
@@ -404,7 +404,7 @@
       "publicationDate": {
        "dateTime": "2026-12-12T15:05:00"
       },
-      "text": "The lighthouse in my town doesn't guide ships. It counts people. \ud83d\udd14",
+      "text": "The lighthouse in my town doesn't guide ships. It counts people. 🔔",
       "providers": [
        {
         "network": "instagram",
@@ -450,7 +450,7 @@
       "publicationDate": {
        "dateTime": "2026-12-12T20:00:00"
       },
-      "text": "In my town, a rope hangs from the sky. Nobody knows what holds it. \ud83e\udea2\u2601\ufe0f",
+      "text": "In my town, a rope hangs from the sky. Nobody knows what holds it. 🪢☁️",
       "providers": [
        {
         "network": "instagram",
@@ -496,7 +496,7 @@
       "publicationDate": {
        "dateTime": "2026-12-12T18:00:00"
       },
-      "text": "Every class photo in my town has one extra kid. \ud83d\udcf8",
+      "text": "Every class photo in my town has one extra kid. 📸",
       "providers": [
        {
         "network": "instagram",
@@ -542,7 +542,7 @@
       "publicationDate": {
        "dateTime": "2026-12-12T19:08:00"
       },
-      "text": "In my town, the bread only rises if you tell the truth. \ud83c\udf5e",
+      "text": "In my town, the bread only rises if you tell the truth. 🍞",
       "providers": [
        {
         "network": "instagram",
@@ -588,7 +588,7 @@
       "publicationDate": {
        "dateTime": "2026-12-13T12:31:00"
       },
-      "text": "In my town, the lost and found gets your things before you lose them. \ud83d\udfe1",
+      "text": "In my town, the lost and found gets your things before you lose them. 🟡",
       "providers": [
        {
         "network": "instagram",
@@ -649,7 +649,7 @@
        "dateTime": "2026-12-13T14:00:00"
       },
       "youtubeData": {
-       "title": "The City Called Patryk \ud83d\udc07"
+       "title": "The City Called Patryk 🐇"
       },
       "providers": [
        {
@@ -664,7 +664,7 @@
       "publicationDate": {
        "dateTime": "2026-12-13T21:49:00"
       },
-      "text": "In this town, everyone has a star. Catch it, or be forgotten. \u2b50 What was in Mom's jar?",
+      "text": "In this town, everyone has a star. Catch it, or be forgotten. ⭐ What was in Mom's jar?",
       "providers": [
        {
         "network": "instagram",
@@ -695,7 +695,7 @@
        "dateTime": "2026-12-13T21:49:00"
       },
       "youtubeData": {
-       "title": "In This Town, Everyone Has a Star \u2b50"
+       "title": "In This Town, Everyone Has a Star ⭐"
       },
       "providers": [
        {
@@ -711,7 +711,7 @@
        "dateTime": "2026-12-15T18:00:00"
       },
       "tiktokData": {
-       "title": "the goose knew what tomorrow was. did you? \ud83e\udebf #storytime #plottwist #foryou #animation"
+       "title": "the goose knew what tomorrow was. did you? 🪿 #storytime #plottwist #foryou #animation"
       },
       "providers": [
        {
@@ -742,7 +742,7 @@
       "publicationDate": {
        "dateTime": "2026-12-15T18:00:00"
       },
-      "text": "Every sunrise he wears tomorrow's weather. One morning he put on something else. \ud83e\udebf Watch till the end. #storytime #plottwist #animation #reels",
+      "text": "Every sunrise he wears tomorrow's weather. One morning he put on something else. 🪿 Watch till the end. #storytime #plottwist #animation #reels",
       "providers": [
        {
         "network": "instagram",
@@ -755,42 +755,42 @@
    }
   },
   "yt_views": {
-   "note": "YouTube views per Short. Metricool does not report them for this channel yet, so these are from a vidIQ read on 15 Dec 2026 and are kept until Metricool has them.",
+   "note": "YouTube views per Short, from the YouTube Data API.",
    "rows": [
     {
-     "title": "The City Called Patryk \ud83d\udc07",
+     "title": "The City Called Patryk 🐇",
      "video_id": "z7tzDEHo9rU",
      "published": "2026-12-13",
      "seconds": 59,
-     "views": 7217
+     "views": 7225
     },
     {
      "title": "This Bread Only Rises If You Tell the Truth",
      "video_id": "K4nqz-U5VQg",
      "published": "2026-12-12",
      "seconds": 45,
-     "views": 4327
+     "views": 4329
     },
     {
-     "title": "In This Town, Everyone Has a Star \u2b50",
+     "title": "In This Town, Everyone Has a Star ⭐",
      "video_id": "_ZJHIjQ8vY0",
      "published": "2026-12-13",
      "seconds": 53,
-     "views": 2193
+     "views": 2194
     },
     {
      "title": "In this town, the cistern wall sings. If it sings your name, answer fast",
      "video_id": "6Fj0-BBtpgk",
      "published": "2026-12-11",
      "seconds": 41,
-     "views": 1531
+     "views": 1536
     },
     {
      "title": "Every Class Photo in My Town Has One Extra Kid",
      "video_id": "BZzQADwswmM",
      "published": "2026-12-12",
      "seconds": 47,
-     "views": 1514
+     "views": 1518
     },
     {
      "title": "Our Lighthouse Counts People. Last Friday It Counted One Too Many",
@@ -802,9 +802,23 @@
     {
      "title": "In My Town, the Lost and Found Knows What You'll Lose Next",
      "video_id": "_BBaa0mvtk4",
-     "published": "2026-12-12",
+     "published": "2026-12-13",
      "seconds": 51,
      "views": 1200
+    },
+    {
+     "title": "The Cat Who Steals One Sock",
+     "video_id": "yBfHiD6PVp0",
+     "published": "2026-12-15",
+     "seconds": 45,
+     "views": 224
+    },
+    {
+     "title": "The Goose Who Dresses for Tomorrow",
+     "video_id": "hMf_eFrA9NE",
+     "published": "2026-12-15",
+     "seconds": 52,
+     "views": 146
     },
     {
      "title": "A Rope Hangs From the Sky in My Town. We Climbed It.",
@@ -816,8 +830,63 @@
    ]
   },
   "yt_api": {
-   "rows": []
+   "rows": [
+    {
+     "at": "2026-12-15T21:17:00Z",
+     "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
+     "subscribers": 39,
+     "channel_views": 19212,
+     "videos": 10
+    }
+   ]
   }
  },
- "previous": null
+ "previous": {
+  "savedAt": "2026-12-15T18:50:00Z",
+  "channels": [
+   {
+    "channel": "YouTube",
+    "views": 19209,
+    "followers": 39,
+    "videos": 8
+   },
+   {
+    "channel": "Instagram",
+    "views": 18325,
+    "followers": 3,
+    "videos": 8
+   },
+   {
+    "channel": "TikTok",
+    "views": 1726,
+    "followers": 3,
+    "videos": 8
+   }
+  ]
+ },
+ "history": [
+  {
+   "savedAt": "2026-12-15T18:50:00Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 19209,
+     "followers": 39,
+     "videos": 8
+    },
+    {
+     "channel": "Instagram",
+     "views": 18325,
+     "followers": 3,
+     "videos": 8
+    },
+    {
+     "channel": "TikTok",
+     "views": 1726,
+     "followers": 3,
+     "videos": 8
+    }
+   ]
+  }
+ ]
 }

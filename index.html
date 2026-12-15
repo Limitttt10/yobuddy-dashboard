@@ -12,7 +12,7 @@
 <div class="yb" data-read lang="en">
   <header class="yb-head" id="overview">
     <p class="yb-kicker">YoBuddy · animated story shorts</p>
-    <p class="yb-updated"><b>Last updated 15 December 2026</b> · a saved snapshot, so these numbers don't change by themselves.</p>
+    <p class="yb-updated"><b data-draw="updated">Loading…</b> · refreshed from Metricool three times a day</p>
     <h1 class="yb-title">How each story is landing on YouTube, Instagram and TikTok</h1>
     <p class="yb-lede"><b data-draw="topstory" class="dash-skeleton" data-source="stories" data-field="story" data-row="0">—</b> is your strongest story so far, with <b data-draw="topstory-total" class="dash-skeleton" data-source="stories" data-field="total" data-row="0">—</b> views across the three channels. <b data-draw="leader" class="dash-skeleton" data-source="channels" data-field="channel" data-row="0">—</b> brings the most views overall.</p>
   </header>
@@ -27,18 +27,20 @@
       <h2 class="yb-ch-name"><span class="yb-dot" aria-hidden="true"></span>YouTube Shorts</h2>
       <p class="yb-big"><span data-draw="ch-views" data-ch="YouTube" class="dash-skeleton" data-source="channels" data-field="views" data-where="channel=YouTube">—</span></p>
       <p class="yb-big-label">views on all Shorts</p>
+      <p class="yb-change" data-draw="ch-change" data-ch="YouTube"></p>
       <dl class="yb-facts">
         <div><dt>Subscribers</dt><dd data-draw="ch-followers" data-ch="YouTube" data-source="channels" data-field="followers" data-where="channel=YouTube">—</dd></div>
         <div><dt>Shorts</dt><dd data-draw="ch-videos" data-ch="YouTube" data-source="channels" data-field="videos" data-where="channel=YouTube">—</dd></div>
         <div><dt>Avg per Short</dt><dd data-draw="ch-avg" data-ch="YouTube" data-source="channels" data-field="avg_views" data-where="channel=YouTube">—</dd></div>
       </dl>
       <p class="yb-best">Best: <span data-draw="ch-best" data-ch="YouTube" data-source="channels" data-field="best_story" data-where="channel=YouTube">—</span></p>
-      <p class="yb-note">YouTube views per Short come from a vidIQ read on 15 Dec and don't update by themselves, because Metricool doesn't report them yet.</p>
+      <p class="yb-note">Subscribers update with each refresh. Views per Short are from a vidIQ read on 15 Dec until Metricool starts reporting them.</p>
     </article>
     <article class="yb-ch" data-ch="ig" id="channel-instagram" data-embeddable>
       <h2 class="yb-ch-name"><span class="yb-dot" aria-hidden="true"></span>Instagram Reels</h2>
       <p class="yb-big"><span data-draw="ch-views" data-ch="Instagram" class="dash-skeleton" data-source="channels" data-field="views" data-where="channel=Instagram">—</span></p>
       <p class="yb-big-label">views on all reels</p>
+      <p class="yb-change" data-draw="ch-change" data-ch="Instagram"></p>
       <dl class="yb-facts">
         <div><dt>Followers</dt><dd data-draw="ch-followers" data-ch="Instagram" data-source="channels" data-field="followers" data-where="channel=Instagram">—</dd></div>
         <div><dt>Reels</dt><dd data-draw="ch-videos" data-ch="Instagram" data-source="channels" data-field="videos" data-where="channel=Instagram">—</dd></div>
@@ -50,6 +52,7 @@
       <h2 class="yb-ch-name"><span class="yb-dot" aria-hidden="true"></span>TikTok</h2>
       <p class="yb-big"><span data-draw="ch-views" data-ch="TikTok" class="dash-skeleton" data-source="channels" data-field="views" data-where="channel=TikTok">—</span></p>
       <p class="yb-big-label">views on all videos</p>
+      <p class="yb-change" data-draw="ch-change" data-ch="TikTok"></p>
       <dl class="yb-facts">
         <div><dt>Followers</dt><dd data-draw="ch-followers" data-ch="TikTok" data-source="channels" data-field="followers" data-where="channel=TikTok">—</dd></div>
         <div><dt>Videos</dt><dd data-draw="ch-videos" data-ch="TikTok" data-source="channels" data-field="videos" data-where="channel=TikTok">—</dd></div>
@@ -113,13 +116,13 @@
       </table>
     </div>
   </section>
-  <p class="yb-foot">YoBuddy · numbers saved 15 December 2026 from Metricool, with YouTube views per Short from vidIQ.</p>
+  <p class="yb-foot">YoBuddy · numbers from Metricool, with YouTube views per Short from vidIQ until Metricool reports them.</p>
 </div>
 <script src="d3.min.js"></script>
 <script src="dash.js"></script>
-<script src="snapshot.js"></script>
 <script src="data.js"></script>
 <script src="draw.js"></script>
+<script src="extras.js"></script>
 <script src="boot.js"></script>
 </body>
 </html>

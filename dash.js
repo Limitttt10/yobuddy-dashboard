@@ -1,11 +1,15 @@
 // A small stand-in for the dashboard runtime, so the page runs as a plain static site.
-// It reads the saved numbers in snapshot.js instead of asking Metricool live.
+// It reads the numbers in data.json, which a scheduled refresh updates from Metricool.
 (function () {
-  const loaders = {}, calcs = {}, draws = [], listeners = [], cache = {};
+  const loaders = {}, calcs = {}, draws = [], listeners = [];
+  let cache = {}, state = 'loading', loadError = null;
   const ok = (data, columns) => ({status: 'ok', data, columns, message: null, refreshing: false, truncated: false, meta: null});
   const fail = (message) => ({status: 'error', data: [], message, refreshing: false, truncated: false, meta: null});
+  const wait = () => ({status: 'loading', data: [], message: null, refreshing: false, truncated: false, meta: null});
 
   function load(id) {
+    if (state === 'loading') return wait();
+    if (state === 'error') return fail(loadError);
     if (cache[id]) return cache[id];
     let out;
     try {
@@ -15,7 +19,7 @@
         const bad = inputs.find((r) => r.status !== 'ok');
         out = bad ? fail(bad.message) : ok(c.fn(...inputs.map((r) => r.data)));
       } else {
-        const src = (window.YB_SNAPSHOT && window.YB_SNAPSHOT.sources[id]) || null;
+        const src = (window.YB_DATA && window.YB_DATA.sources[id]) || null;
         if (!src) out = {status: 'missing', data: [], message: 'No saved data for ' + id};
         else if (loaders[id]) { const r = loaders[id]({answer: src.answer, items: null, args: src.args || {}}); out = ok(r.data, r.columns); }
         else out = ok(src.rows || []);
@@ -34,6 +38,7 @@
     draw(name, spec) { draws.push([name, spec]); },
     params() { return {}; },
     setParams() {}, resetParams() {}, refresh() {},
+    _setData(data, err) { cache = {}; if (err) { state = 'error'; loadError = err; } else { window.YB_DATA = data; state = 'ok'; } },
     _render() {
       draws.forEach(([name, spec]) => {
         document.querySelectorAll(`[data-draw="${name}"]`).forEach((el) => {

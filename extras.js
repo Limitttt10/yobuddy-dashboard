@@ -1,0 +1,52 @@
+// Parts that only the website has: when the numbers were saved, what changed since the last refresh,
+// and numbers that count up when the page opens.
+(function () {
+  const TZ = 'Africa/Casablanca';
+  const when = (iso) => new Intl.DateTimeFormat('en-GB', {timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date(iso));
+  const whenShort = (iso) => new Intl.DateTimeFormat('en-GB', {timeZone: TZ, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date(iso));
+
+  dash.draw('updated', (el) => {
+    const d = window.YB_DATA;
+    el.textContent = d && d.savedAt ? `Last updated ${when(d.savedAt)} (Casablanca time)` : 'Loading…';
+  });
+
+  const UNIT = {YouTube: 'subscribers', Instagram: 'followers', TikTok: 'followers'};
+  dash.draw('ch-change', (el) => {
+    el.replaceChildren();
+    const d = window.YB_DATA, ch = dash.data('channels');
+    if (!d || ch.status !== 'ok') return;
+    const now = ch.data.find((r) => r.channel === el.dataset.ch);
+    const prev = d.previous && (d.previous.channels || []).find((r) => r.channel === el.dataset.ch);
+    if (!now) return;
+    if (!prev) { el.textContent = 'Changes show here after the next update.'; el.className = 'yb-change'; return; }
+    const part = (diff, label) => {
+      const s = document.createElement('span');
+      const n = Math.abs(diff || 0);
+      s.className = diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat';
+      s.textContent = `${diff > 0 ? '▲' : diff < 0 ? '▼' : '•'} ${yb.num(n)} ${label}`;
+      return s;
+    };
+    el.className = 'yb-change';
+    el.append(part((now.views || 0) - (prev.views || 0), 'views'), document.createTextNode('  '),
+      part((now.followers || 0) - (prev.followers || 0), UNIT[now.channel]),
+      Object.assign(document.createElement('small'), {textContent: ` since ${whenShort(d.previous.savedAt)}`}));
+  });
+
+  // Count numbers up from zero, once, when the page opens.
+  window.ybCountUp = function () {
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    const els = document.querySelectorAll('[data-draw="ch-views"], [data-draw="ch-followers"], [data-draw="ch-avg"], [data-draw="ch-videos"], [data-draw="topstory-total"]');
+    els.forEach((el) => {
+      const text = el.textContent.trim();
+      if (!/^[\d,]+$/.test(text)) return;
+      const end = Number(text.replace(/,/g, ''));
+      const start = performance.now(), dur = 1100;
+      const step = (t) => {
+        const p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = yb.num(Math.round(end * e));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = text;
+      };
+      requestAnimationFrame(step);
+    });
+  };
+})();

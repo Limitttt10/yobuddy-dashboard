@@ -88,6 +88,14 @@ next.previous = {savedAt: old.savedAt, channels: channelsOf(old)};
 const nowCh = channelsOf(next);
 next.history = [...next.history, {savedAt: old.savedAt, channels: next.previous.channels}].slice(-60);
 fs.writeFileSync(file, JSON.stringify(next, null, 1) + '\n');
+// The page shows these numbers at once from data-embed.js, even if data.json can't be fetched.
+fs.writeFileSync(path.join(root, 'data-embed.js'),
+  '// Written by tools/refresh.js from data.json. Do not edit by hand.\nwindow.YB_DATA_EMBED = ' + JSON.stringify(next) + ';\n');
+// New version strings on every script and style so browsers fetch the fresh files.
+const ver = String(next.savedAt).replace(/\D/g, '').slice(0, 12);
+const htmlFile = path.join(root, 'index.html');
+fs.writeFileSync(htmlFile, fs.readFileSync(htmlFile, 'utf8')
+  .replace(/((?:src|href)="[\w.-]+\.(?:js|css))(?:\?v=\w+)?"/g, `$1?v=${ver}"`));
 nowCh.forEach((c) => {
   const p = next.previous.channels.find((x) => x.channel === c.channel) || {};
   console.log(`${c.channel}: ${c.views} views (${c.views - (p.views || 0) >= 0 ? '+' : ''}${c.views - (p.views || 0)}), ${c.followers} followers (${(c.followers || 0) - (p.followers || 0) >= 0 ? '+' : ''}${(c.followers || 0) - (p.followers || 0)})`);

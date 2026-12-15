@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YoBuddy channel dashboard</title>
+<meta name="description" content="How each YoBuddy animated story is doing on YouTube, Instagram and TikTok.">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="yb" data-read lang="en">
+  <header class="yb-head" id="overview">
+    <p class="yb-kicker">YoBuddy · animated story shorts</p>
+    <p class="yb-updated"><b>Last updated 15 December 2026</b> · a saved snapshot, so these numbers don't change by themselves.</p>
+    <h1 class="yb-title">How each story is landing on YouTube, Instagram and TikTok</h1>
+    <p class="yb-lede"><b data-draw="topstory" class="dash-skeleton" data-source="stories" data-field="story" data-row="0">—</b> is your strongest story so far, with <b data-draw="topstory-total" class="dash-skeleton" data-source="stories" data-field="total" data-row="0">—</b> views across the three channels. <b data-draw="leader" class="dash-skeleton" data-source="channels" data-field="channel" data-row="0">—</b> brings the most views overall.</p>
+  </header>
+
+  <aside class="yb-alert" id="alert" role="status" hidden>
+    <span class="yb-alert-icon" aria-hidden="true">!</span>
+    <p><b data-draw="failcount" data-source="failed">—</b> scheduled posts didn't go out. The publishing log at the bottom shows which ones, with the reason Metricool gave.</p>
+  </aside>
+
+  <section class="yb-channels" id="channels" aria-label="Channel totals">
+    <article class="yb-ch" data-ch="yt" id="channel-youtube" data-embeddable>
+      <h2 class="yb-ch-name"><span class="yb-dot" aria-hidden="true"></span>YouTube Shorts</h2>
+      <p class="yb-big"><span data-draw="ch-views" data-ch="YouTube" class="dash-skeleton" data-source="channels" data-field="views" data-where="channel=YouTube">—</span></p>
+      <p class="yb-big-label">views on all Shorts</p>
+      <dl class="yb-facts">
+        <div><dt>Subscribers</dt><dd data-draw="ch-followers" data-ch="YouTube" data-source="channels" data-field="followers" data-where="channel=YouTube">—</dd></div>
+        <div><dt>Shorts</dt><dd data-draw="ch-videos" data-ch="YouTube" data-source="channels" data-field="videos" data-where="channel=YouTube">—</dd></div>
+        <div><dt>Avg per Short</dt><dd data-draw="ch-avg" data-ch="YouTube" data-source="channels" data-field="avg_views" data-where="channel=YouTube">—</dd></div>
+      </dl>
+      <p class="yb-best">Best: <span data-draw="ch-best" data-ch="YouTube" data-source="channels" data-field="best_story" data-where="channel=YouTube">—</span></p>
+      <p class="yb-note">YouTube views per Short come from a vidIQ read on 15 Dec and don't update by themselves, because Metricool doesn't report them yet.</p>
+    </article>
+    <article class="yb-ch" data-ch="ig" id="channel-instagram" data-embeddable>
+      <h2 class="yb-ch-name"><span class="yb-dot" aria-hidden="true"></span>Instagram Reels</h2>
+      <p class="yb-big"><span data-draw="ch-views" data-ch="Instagram" class="dash-skeleton" data-source="channels" data-field="views" data-where="channel=Instagram">—</span></p>
+      <p class="yb-big-label">views on all reels</p>
+      <dl class="yb-facts">
+        <div><dt>Followers</dt><dd data-draw="ch-followers" data-ch="Instagram" data-source="channels" data-field="followers" data-where="channel=Instagram">—</dd></div>
+        <div><dt>Reels</dt><dd data-draw="ch-videos" data-ch="Instagram" data-source="channels" data-field="videos" data-where="channel=Instagram">—</dd></div>
+        <div><dt>Avg per reel</dt><dd data-draw="ch-avg" data-ch="Instagram" data-source="channels" data-field="avg_views" data-where="channel=Instagram">—</dd></div>
+      </dl>
+      <p class="yb-best">Best: <span data-draw="ch-best" data-ch="Instagram" data-source="channels" data-field="best_story" data-where="channel=Instagram">—</span></p>
+    </article>
+    <article class="yb-ch" data-ch="tt" id="channel-tiktok" data-embeddable>
+      <h2 class="yb-ch-name"><span class="yb-dot" aria-hidden="true"></span>TikTok</h2>
+      <p class="yb-big"><span data-draw="ch-views" data-ch="TikTok" class="dash-skeleton" data-source="channels" data-field="views" data-where="channel=TikTok">—</span></p>
+      <p class="yb-big-label">views on all videos</p>
+      <dl class="yb-facts">
+        <div><dt>Followers</dt><dd data-draw="ch-followers" data-ch="TikTok" data-source="channels" data-field="followers" data-where="channel=TikTok">—</dd></div>
+        <div><dt>Videos</dt><dd data-draw="ch-videos" data-ch="TikTok" data-source="channels" data-field="videos" data-where="channel=TikTok">—</dd></div>
+        <div><dt>Avg per video</dt><dd data-draw="ch-avg" data-ch="TikTok" data-source="channels" data-field="avg_views" data-where="channel=TikTok">—</dd></div>
+      </dl>
+      <p class="yb-best">Best: <span data-draw="ch-best" data-ch="TikTok" data-source="channels" data-field="best_story" data-where="channel=TikTok">—</span></p>
+    </article>
+  </section>
+
+  <section class="yb-panel" id="stories" data-embeddable>
+    <div class="yb-panel-head">
+      <div>
+        <h2 class="yb-h2">Every story, side by side</h2>
+        <p class="yb-sub">Views for each story on each channel, strongest story first. Point at a story to see its numbers.</p>
+      </div>
+      <ul class="yb-legend" aria-label="Channels">
+        <li><span class="yb-sw" data-ch="yt" aria-hidden="true"></span>YouTube</li>
+        <li><span class="yb-sw" data-ch="ig" aria-hidden="true"></span>Instagram</li>
+        <li><span class="yb-sw" data-ch="tt" aria-hidden="true"></span>TikTok</li>
+      </ul>
+    </div>
+    <div class="yb-chart dash-skeleton" data-draw="storychart" data-source="stories"></div>
+  </section>
+
+  <section class="yb-panel" id="numbers" data-embeddable>
+    <h2 class="yb-h2">The numbers behind each story</h2>
+    <p class="yb-sub">View rate is the share of Instagram viewers who watched past the first seconds. Watch time is the average per view.</p>
+    <div class="yb-scroll">
+      <table class="yb-table" data-source="stories" data-row-key="story">
+        <thead>
+          <tr>
+            <th data-field="story" scope="col">Story</th>
+            <th data-field="youtube" scope="col" class="num">YouTube views</th>
+            <th data-field="instagram" scope="col" class="num">Instagram views</th>
+            <th data-field="ig_view_rate" scope="col" class="num">IG view rate</th>
+            <th data-field="ig_avg_watch" scope="col" class="num">IG watch time</th>
+            <th data-field="tiktok" scope="col" class="num">TikTok views</th>
+            <th data-field="tt_likes" scope="col" class="num">TikTok likes</th>
+            <th data-field="total" scope="col" class="num">Total views</th>
+          </tr>
+        </thead>
+        <tbody data-draw="storytable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="yb-panel" id="log" data-embeddable>
+    <h2 class="yb-h2">Publishing log</h2>
+    <p class="yb-sub">Every post Metricool has sent or is due to send since 1 December, newest first. Times are Casablanca time.</p>
+    <div class="yb-scroll">
+      <table class="yb-table yb-log" data-source="posts" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="time" scope="col">When</th>
+            <th data-field="network" scope="col">Channel</th>
+            <th data-field="title" scope="col">Post</th>
+            <th data-field="status" scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody data-draw="logtable"></tbody>
+      </table>
+    </div>
+  </section>
+  <p class="yb-foot">YoBuddy · numbers saved 15 December 2026 from Metricool, with YouTube views per Short from vidIQ.</p>
+</div>
+<script src="d3.min.js"></script>
+<script src="dash.js"></script>
+<script src="snapshot.js"></script>
+<script src="data.js"></script>
+<script src="draw.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>

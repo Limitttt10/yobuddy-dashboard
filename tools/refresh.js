@@ -30,25 +30,11 @@ const read = (name) => {
   return a;
 };
 
-// Work out the channel totals the page shows, from a data.json object.
-function channelsOf(data) {
-  const loaders = {}, calcs = {};
-  global.window = {};
-  global.dash = {loader: (id, s) => { loaders[id] = s.fn; }, calc: (id, s) => { calcs[id] = s; }};
-  new Function(fs.readFileSync(path.join(root, 'data.js'), 'utf8'))();
-  const memo = {};
-  const get = (id) => {
-    if (memo[id]) return memo[id];
-    if (calcs[id]) return (memo[id] = calcs[id].fn(...calcs[id].inputs.map(get)));
-    const src = data.sources[id];
-    return (memo[id] = loaders[id] ? loaders[id]({answer: src.answer, args: src.args || {}}).data : (src.rows || []));
-  };
-  return get('channels').map((c) => ({channel: c.channel, views: c.views, followers: c.followers, videos: c.videos}));
-}
-
-const file = path.join(root, 'data.json');
-const old = JSON.parse(fs.readFileSync(file, 'utf8'));
-const next = {savedAt: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), sources: {}, previous: null, history: old.history || []};
+const {readData, save, nowIso} = require('./save');
+const old = readData();
+const next = {savedAt: nowIso(), metricoolAt: nowIso(), sources: {}, previous: null};
+// YouTube Data API numbers come from tools/youtube.js; keep them as they are.
+if (old.sources.yt_api) next.sources.yt_api = old.sources.yt_api;
 
 for (const [id, metrics] of Object.entries(METRICS)) {
   const a = read(id + '.json');
@@ -74,7 +60,8 @@ if (posts && Array.isArray(posts.data)) {
 // YouTube views per Short: use Metricool's number when it has one, else keep the last known one.
 const ytOld = old.sources.yt_views;
 const byId = new Map(ytOld.rows.map((r) => [r.video_id, r]));
-const ytv = read('yt_videos.json');
+const ytApi = old.sources.yt_api && (old.sources.yt_api.rows || []).length;
+const ytv = ytApi ? null : read('yt_videos.json'); // the YouTube Data API numbers win when the GitHub job has them
 if (ytv && Array.isArray(ytv.rows)) {
   ytv.rows.forEach(([stamp, title, views, id]) => {
     const r = byId.get(id) || {title, video_id: id, published: String(stamp).replace(/^(\d{4})(\d{2})(\d{2}).*/, '$1-$2-$3'), views: null};
@@ -84,19 +71,4 @@ if (ytv && Array.isArray(ytv.rows)) {
 }
 next.sources.yt_views = {note: ytOld.note, rows: [...byId.values()].sort((a, b) => (b.views || 0) - (a.views || 0))};
 
-next.previous = {savedAt: old.savedAt, channels: channelsOf(old)};
-const nowCh = channelsOf(next);
-next.history = [...next.history, {savedAt: old.savedAt, channels: next.previous.channels}].slice(-60);
-fs.writeFileSync(file, JSON.stringify(next, null, 1) + '\n');
-// The page shows these numbers at once from data-embed.js, even if data.json can't be fetched.
-fs.writeFileSync(path.join(root, 'data-embed.js'),
-  '// Written by tools/refresh.js from data.json. Do not edit by hand.\nwindow.YB_DATA_EMBED = ' + JSON.stringify(next) + ';\n');
-// New version strings on every script and style so browsers fetch the fresh files.
-const ver = String(next.savedAt).replace(/\D/g, '').slice(0, 12);
-const htmlFile = path.join(root, 'index.html');
-fs.writeFileSync(htmlFile, fs.readFileSync(htmlFile, 'utf8')
-  .replace(/((?:src|href)="[\w.-]+\.(?:js|css))(?:\?v=\w+)?"/g, `$1?v=${ver}"`));
-nowCh.forEach((c) => {
-  const p = next.previous.channels.find((x) => x.channel === c.channel) || {};
-  console.log(`${c.channel}: ${c.views} views (${c.views - (p.views || 0) >= 0 ? '+' : ''}${c.views - (p.views || 0)}), ${c.followers} followers (${(c.followers || 0) - (p.followers || 0) >= 0 ? '+' : ''}${(c.followers || 0) - (p.followers || 0)})`);
-});
+save(old, next);

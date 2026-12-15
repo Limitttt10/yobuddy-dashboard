@@ -20,7 +20,7 @@
         out = bad ? fail(bad.message) : ok(c.fn(...inputs.map((r) => r.data)));
       } else {
         const src = (window.YB_DATA && window.YB_DATA.sources[id]) || null;
-        if (!src) out = {status: 'missing', data: [], message: 'No saved data for ' + id};
+        if (!src) out = ok([]); // not saved yet: treat as empty
         else if (loaders[id]) { const r = loaders[id]({answer: src.answer, items: null, args: src.args || {}}); out = ok(r.data, r.columns); }
         else out = ok(src.rows || []);
       }

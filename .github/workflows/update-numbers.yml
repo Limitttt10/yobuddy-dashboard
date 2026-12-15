@@ -1,4 +1,4 @@
-name: Update YouTube numbers
+name: Update channel numbers
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-youtube
+  group: update-numbers
   cancel-in-progress: false
 
 jobs:
@@ -20,12 +20,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Get the YouTube numbers
+      # The renewed Instagram token, encrypted with a key made from the IG_TOKEN secret.
+      - name: Get the saved Instagram token
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.yobuddy-ig
+          key: ig-token-${{ github.run_id }}
+          restore-keys: ig-token-
+      - name: Get the YouTube and Instagram numbers
+        id: numbers
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
-        run: node tools/youtube.js
-      - name: Save them to the site
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node tools/update.js
+      - name: Keep the renewed Instagram token
+        if: always() && steps.numbers.outputs.ig_token_saved == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.yobuddy-ig
+          key: ig-token-${{ github.run_id }}
+      - name: Save the numbers to the site
+        if: always()
         run: |
           if git diff --quiet -- data.json data-embed.js index.html; then
             echo "Nothing changed."
@@ -34,6 +50,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json data-embed.js index.html
-          git commit -m "Update YouTube numbers"
+          git commit -m "Update channel numbers"
           git pull --rebase origin main
           git push

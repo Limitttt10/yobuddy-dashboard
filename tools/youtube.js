@@ -1,16 +1,7 @@
-#!/usr/bin/env node
-// Updates the YouTube numbers in data.json from the YouTube Data API v3 (public numbers only).
-// Run by .github/workflows/update-youtube.yml every 3 hours. Needs the repo secret YT_API_KEY.
-// Usage: YT_API_KEY=... node tools/youtube.js
-// Optional: YT_CHANNEL_ID to name the channel; otherwise it is found from a Short already in data.json.
-// Instagram and TikTok numbers are left as they are.
-const {readData, save, nowIso} = require('./save');
-
+// YouTube numbers from the YouTube Data API v3 (public numbers only). Used by tools/update.js.
+// Needs the repo secret YT_API_KEY. Optional repo variable YT_CHANNEL_ID names the channel;
+// otherwise it is found from a Short already in data.json.
 const key = (process.env.YT_API_KEY || '').trim();
-if (!key) {
-  console.log('::warning::The YT_API_KEY secret is not set, so the YouTube numbers were not updated. Add it under Settings > Secrets and variables > Actions.');
-  process.exit(0);
-}
 
 const API = 'https://www.googleapis.com/youtube/v3/';
 async function get(endpoint, params) {
@@ -28,8 +19,8 @@ const seconds = (iso) => {
   return m ? ((+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0)) : null;
 };
 
-(async () => {
-  const old = readData();
+module.exports = async function updateYouTube(old, next, at) {
+  if (!key) return null;
   const prevApi = (old.sources.yt_api && old.sources.yt_api.rows && old.sources.yt_api.rows[0]) || {};
 
   // 1. Which channel: the secret-free setting, the one saved last time, or the channel of a known Short.
@@ -76,10 +67,6 @@ const seconds = (iso) => {
   }
   rows.sort((a, b) => (b.views || 0) - (a.views || 0));
 
-  const at = nowIso();
-  const next = {...old, savedAt: at, sources: {...old.sources}};
-  delete next.previous; delete next.history;
-  if (!next.metricoolAt) next.metricoolAt = old.savedAt;
   next.sources.yt_views = {note: 'YouTube views per Short, from the YouTube Data API.', rows};
   next.sources.yt_api = {rows: [{
     at, channel_id: channelId,
@@ -87,6 +74,5 @@ const seconds = (iso) => {
     channel_views: Number(st.viewCount),
     videos: Number(st.videoCount),
   }]};
-  console.log(`YouTube: ${rows.length} Shorts, ${st.subscriberCount} subscribers, ${st.viewCount} channel views`);
-  save(old, next);
-})().catch((e) => { console.error('::error::' + e.message); process.exit(1); });
+  return `YouTube: ${rows.length} Shorts, ${st.subscriberCount} subscribers, ${st.viewCount} channel views`;
+};

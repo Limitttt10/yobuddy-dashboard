@@ -33,10 +33,13 @@ const read = (name) => {
 const {readData, save, nowIso} = require('./save');
 const old = readData();
 const next = {savedAt: nowIso(), metricoolAt: nowIso(), sources: {}, previous: null};
-// YouTube Data API numbers come from tools/youtube.js; keep them as they are.
+// YouTube and Instagram API numbers come from tools/update.js; keep them as they are.
 if (old.sources.yt_api) next.sources.yt_api = old.sources.yt_api;
+if (old.sources.ig_api) next.sources.ig_api = old.sources.ig_api;
+const igApi = old.sources.ig_api && (old.sources.ig_api.rows || []).length;
 
 for (const [id, metrics] of Object.entries(METRICS)) {
+  if (id === 'ig_reels' && igApi) { next.sources[id] = old.sources[id]; continue; } // Instagram's own numbers win
   const a = read(id + '.json');
   if (!a || !Array.isArray(a.rows)) { console.error(`Missing or bad ${id}.json, keeping the last numbers for it.`); next.sources[id] = old.sources[id]; continue; }
   if (id === 'ig_reels' || id === 'tt_videos') a.rows.forEach((r) => { r[1] = String(r[1] || '').replace(/\s*#\S+/g, '').trim(); });

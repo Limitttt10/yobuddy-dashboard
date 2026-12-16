@@ -60,6 +60,7 @@ module.exports = async function updateYouTube(old, next, at) {
         title: it.snippet.title,
         video_id: it.id,
         published: String(it.snippet.publishedAt).slice(0, 10),
+        published_at: String(it.snippet.publishedAt),
         seconds: secs,
         views: it.statistics.viewCount == null ? null : Number(it.statistics.viewCount),
       });

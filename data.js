@@ -174,6 +174,21 @@ dash.loader('posts', {
   }
 });
 
+dash.calc('uploads', {
+  inputs: ['yt_views', 'ig_reels', 'tt_videos'],
+  title: 'Every video you uploaded',
+  description: 'Lists each video that went up on YouTube, Instagram and TikTok, read straight from each app, newest first, with its views now.',
+  fn: (ytViews, igReels, ttVideos) => {
+    const clean = (t) => String(t || '').split('\n')[0].replace(/\s*#\S+/g, '').trim().slice(0, 120) || 'Untitled';
+    const rows = [];
+    (ytViews || []).forEach((v) => rows.push({id: 'yt-' + v.video_id, time: v.published_at ? String(v.published_at).replace(/Z$/, '').slice(0, 19) : v.published, network: 'YouTube', title: clean(v.title), views: v.views == null ? null : Number(v.views), url: v.video_id ? 'https://www.youtube.com/shorts/' + encodeURIComponent(v.video_id) : null}));
+    (igReels || []).forEach((v) => rows.push({id: 'ig-' + v.published, time: v.published, network: 'Instagram', title: clean(v.caption), views: v.views, url: null}));
+    (ttVideos || []).forEach((v) => rows.push({id: 'tt-' + v.published, time: v.published, network: 'TikTok', title: clean(v.caption), views: v.views, url: null}));
+    rows.sort((x, y) => String(y.time).localeCompare(String(x.time)));
+    return rows;
+  }
+});
+
 dash.calc('stories', {
   inputs: ['yt_views', 'ig_reels', 'tt_videos'],
   title: 'Views per story on each channel',

@@ -170,34 +170,31 @@ dash.draw('storytable', (tbody) => {
 });
 
 dash.draw('logtable', (tbody) => {
-  const d = dash.data('posts');
+  const d = dash.data('uploads');
   tbody.replaceChildren();
   const msg = (t) => { const tr = tbody.insertRow(); const td = tr.insertCell(); td.colSpan = 4; td.className = 'yb-empty'; td.textContent = t; };
-  if (d.status === 'error') return msg('The publishing log could not load.');
+  if (d.status === 'error') return msg('The list of videos could not load.');
   if (d.status !== 'ok') return msg('Loading…');
-  if (!d.data.length) return msg('Nothing has been scheduled yet.');
-  const parse = d3.timeParse('%Y-%m-%dT%H:%M:%S');
-  const fmt = d3.timeFormat('%a %-d %b, %H:%M');
+  if (!d.data.length) return msg('No videos yet.');
+  const full = d3.timeParse('%Y-%m-%dT%H:%M:%S');
+  const day = d3.timeParse('%Y-%m-%d');
+  const fmtFull = d3.timeFormat('%a %-d %b, %H:%M');
+  const fmtDay = d3.timeFormat('%a %-d %b');
   const sw = {YouTube: 'yt', Instagram: 'ig', TikTok: 'tt'};
   d.data.forEach((r) => {
     const tr = tbody.insertRow();
     tr.dataset.key = encodeURIComponent(r.id);
-    const t = r.time ? parse(r.time) : null;
-    tr.insertCell().textContent = t ? fmt(t) : '—';
+    const s = String(r.time || '');
+    const t = s.length > 10 ? full(s.slice(0, 19)) : day(s);
+    tr.insertCell().textContent = t ? (s.length > 10 ? fmtFull(t) : fmtDay(t)) : '—';
     const net = tr.insertCell();
     const ns = document.createElement('span'); ns.className = 'yb-net';
     const dot = document.createElement('span'); dot.className = 'yb-sw'; if (sw[r.network]) dot.dataset.ch = sw[r.network];
     ns.append(dot, document.createTextNode(r.network)); net.append(ns);
-    tr.insertCell().textContent = r.title || '—';
-    const st = tr.insertCell();
-    const s = document.createElement('span');
-    const i = document.createElement('i'); i.setAttribute('aria-hidden', 'true');
-    let label;
-    if (r.status === 'PUBLISHED') { s.className = 'yb-status ok'; i.textContent = '✓'; label = 'Published'; }
-    else if (r.status === 'ERROR') { s.className = 'yb-status bad'; i.textContent = '!'; label = 'Failed'; }
-    else { s.className = 'yb-status wait'; i.textContent = '…'; label = r.status === 'DRAFT' ? 'Draft' : 'Waiting'; }
-    s.append(i, document.createTextNode(label));
-    st.append(s);
-    if (r.status === 'ERROR' && r.detail) { const why = document.createElement('span'); why.className = 'yb-reason'; why.textContent = r.detail; st.append(why); }
+    const tc = tr.insertCell();
+    if (r.url) { const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.title; tc.append(a); }
+    else tc.textContent = r.title;
+    const vc = tr.insertCell(); vc.className = 'num yb-strong';
+    vc.textContent = r.views == null ? '—' : d3.format(',')(r.views);
   });
 });

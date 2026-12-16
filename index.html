@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YoBuddy channel dashboard</title>
 <meta name="description" content="How each YoBuddy animated story is doing on YouTube, Instagram and TikTok.">
-<link rel="stylesheet" href="base.css?v=202612161830">
-<link rel="stylesheet" href="style.css?v=202612161830">
+<link rel="stylesheet" href="base.css?v=202612161835">
+<link rel="stylesheet" href="style.css?v=202612161835">
 </head>
 <body>
 <div class="yb" data-read lang="en">
@@ -23,11 +23,6 @@
   </nav>
 
   <div class="yb-tabpanel" data-panel="overview" role="tabpanel">
-
-  <aside class="yb-alert" id="alert" role="status" hidden>
-    <span class="yb-alert-icon" aria-hidden="true">!</span>
-    <p><b data-draw="failcount" data-source="failed">—</b> scheduled posts didn't go out. The publishing log at the bottom shows which ones, with the reason Metricool gave.</p>
-  </aside>
 
   <section class="yb-channels" id="channels" aria-label="Channel totals">
     <article class="yb-ch" data-ch="yt" id="channel-youtube" data-embeddable>
@@ -110,15 +105,15 @@
 
   <section class="yb-panel" id="log" data-embeddable>
     <h2 class="yb-h2">Publishing log</h2>
-    <p class="yb-sub">Every post Metricool has sent or is due to send since 1 December, newest first. Times are Casablanca time.</p>
+    <p class="yb-sub">Every video you uploaded to YouTube, Instagram and TikTok, newest first, with its views now. Read straight from each app. Times are Casablanca time.</p>
     <div class="yb-scroll">
-      <table class="yb-table yb-log" data-source="posts" data-row-key="id">
+      <table class="yb-table yb-log" data-source="uploads" data-row-key="id">
         <thead>
           <tr>
             <th data-field="time" scope="col">When</th>
             <th data-field="network" scope="col">Channel</th>
-            <th data-field="title" scope="col">Post</th>
-            <th data-field="status" scope="col">Status</th>
+            <th data-field="title" scope="col">Video</th>
+            <th data-field="views" scope="col" class="num">Views</th>
           </tr>
         </thead>
         <tbody data-draw="logtable"></tbody>
@@ -225,13 +220,13 @@
   </div>
   <p class="yb-foot">YoBuddy · YouTube, Instagram and TikTok numbers come straight from each app.</p>
 </div>
-<script src="d3.min.js?v=202612161830"></script>
-<script src="dash.js?v=202612161830"></script>
-<script src="data.js?v=202612161830"></script>
-<script src="draw.js?v=202612161830"></script>
-<script src="extras.js?v=202612161830"></script>
-<script src="graphs.js?v=202612161830"></script>
-<script src="data-embed.js?v=202612161830"></script>
-<script src="boot.js?v=202612161830"></script>
+<script src="d3.min.js?v=202612161835"></script>
+<script src="dash.js?v=202612161835"></script>
+<script src="data.js?v=202612161835"></script>
+<script src="draw.js?v=202612161835"></script>
+<script src="extras.js?v=202612161835"></script>
+<script src="graphs.js?v=202612161835"></script>
+<script src="data-embed.js?v=202612161835"></script>
+<script src="boot.js?v=202612161835"></script>
 </body>
 </html>

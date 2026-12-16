@@ -191,9 +191,7 @@ dash.draw('logtable', (tbody) => {
     const ns = document.createElement('span'); ns.className = 'yb-net';
     const dot = document.createElement('span'); dot.className = 'yb-sw'; if (sw[r.network]) dot.dataset.ch = sw[r.network];
     ns.append(dot, document.createTextNode(r.network)); net.append(ns);
-    const tc = tr.insertCell();
-    if (r.url) { const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.title; tc.append(a); }
-    else tc.textContent = r.title;
+    tr.insertCell().textContent = r.title;
     const vc = tr.insertCell(); vc.className = 'num yb-strong';
     vc.textContent = r.views == null ? '—' : d3.format(',')(r.views);
   });

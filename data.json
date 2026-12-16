@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-15T21:17:00Z",
+ "savedAt": "2026-12-16T01:26:44Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -762,21 +762,21 @@
      "video_id": "z7tzDEHo9rU",
      "published": "2026-12-13",
      "seconds": 59,
-     "views": 7225
+     "views": 7230
     },
     {
      "title": "This Bread Only Rises If You Tell the Truth",
      "video_id": "K4nqz-U5VQg",
      "published": "2026-12-12",
      "seconds": 45,
-     "views": 4329
+     "views": 4332
     },
     {
      "title": "In This Town, Everyone Has a Star ⭐",
      "video_id": "_ZJHIjQ8vY0",
      "published": "2026-12-13",
      "seconds": 53,
-     "views": 2194
+     "views": 2199
     },
     {
      "title": "In this town, the cistern wall sings. If it sings your name, answer fast",
@@ -790,7 +790,7 @@
      "video_id": "BZzQADwswmM",
      "published": "2026-12-12",
      "seconds": 47,
-     "views": 1518
+     "views": 1519
     },
     {
      "title": "Our Lighthouse Counts People. Last Friday It Counted One Too Many",
@@ -804,51 +804,44 @@
      "video_id": "_BBaa0mvtk4",
      "published": "2026-12-13",
      "seconds": 51,
-     "views": 1200
+     "views": 1201
     },
     {
      "title": "The Cat Who Steals One Sock",
      "video_id": "yBfHiD6PVp0",
      "published": "2026-12-15",
      "seconds": 45,
-     "views": 224
+     "views": 1010
     },
     {
      "title": "The Goose Who Dresses for Tomorrow",
      "video_id": "hMf_eFrA9NE",
      "published": "2026-12-15",
      "seconds": 52,
-     "views": 146
-    },
-    {
-     "title": "A Rope Hangs From the Sky in My Town. We Climbed It.",
-     "video_id": "CHzO4_HDLB8",
-     "published": "2026-12-12",
-     "seconds": 42,
-     "views": 4
+     "views": 940
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-15T21:17:00Z",
+     "at": "2026-12-16T01:26:44Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
-     "subscribers": 39,
+     "subscribers": 40,
      "channel_views": 19212,
-     "videos": 10
+     "videos": 9
     }
    ]
   }
  },
  "previous": {
-  "savedAt": "2026-12-15T18:50:00Z",
+  "savedAt": "2026-12-15T21:17:00Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 19209,
+    "views": 19599,
     "followers": 39,
-    "videos": 8
+    "videos": 10
    },
    {
     "channel": "Instagram",
@@ -873,6 +866,29 @@
      "views": 19209,
      "followers": 39,
      "videos": 8
+    },
+    {
+     "channel": "Instagram",
+     "views": 18325,
+     "followers": 3,
+     "videos": 8
+    },
+    {
+     "channel": "TikTok",
+     "views": 1726,
+     "followers": 3,
+     "videos": 8
+    }
+   ]
+  },
+  {
+   "savedAt": "2026-12-15T21:17:00Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 19599,
+     "followers": 39,
+     "videos": 10
     },
     {
      "channel": "Instagram",

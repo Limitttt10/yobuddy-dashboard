@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-16T13:11:32Z",
+ "savedAt": "2026-12-16T15:52:59Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -776,7 +776,7 @@
      "video_id": "_ZJHIjQ8vY0",
      "published": "2026-12-13",
      "seconds": 53,
-     "views": 2207
+     "views": 2208
     },
     {
      "title": "In this town, the cistern wall sings. If it sings your name, answer fast",
@@ -818,14 +818,14 @@
      "video_id": "yBfHiD6PVp0",
      "published": "2026-12-15",
      "seconds": 45,
-     "views": 1129
+     "views": 1116
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-16T13:11:32Z",
+     "at": "2026-12-16T15:52:59Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 40,
      "channel_views": 19245,
@@ -835,11 +835,11 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-16T10:03:56Z",
+  "savedAt": "2026-12-16T13:11:32Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 21646,
+    "views": 21651,
     "followers": 40,
     "videos": 9
    },
@@ -979,6 +979,29 @@
     {
      "channel": "YouTube",
      "views": 21646,
+     "followers": 40,
+     "videos": 9
+    },
+    {
+     "channel": "Instagram",
+     "views": 18325,
+     "followers": 3,
+     "videos": 8
+    },
+    {
+     "channel": "TikTok",
+     "views": 1726,
+     "followers": 3,
+     "videos": 8
+    }
+   ]
+  },
+  {
+   "savedAt": "2026-12-16T13:11:32Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 21651,
      "followers": 40,
      "videos": 9
     },

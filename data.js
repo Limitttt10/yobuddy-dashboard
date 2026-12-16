@@ -210,10 +210,10 @@ dash.calc('stories', {
 });
 
 dash.calc('channels', {
-  inputs: ['stories', 'yt_daily', 'ig_daily', 'tt_daily', 'yt_api', 'ig_api'],
+  inputs: ['stories', 'yt_daily', 'ig_daily', 'tt_daily', 'yt_api', 'ig_api', 'tt_api'],
   title: 'Totals for each channel',
   description: 'Adds up each channel\'s views over all stories, counts its posts, and takes its latest follower count from the daily numbers. Sorted by views.',
-  fn: (stories, ytDaily, igDaily, ttDaily, ytApi, igApi) => {
+  fn: (stories, ytDaily, igDaily, ttDaily, ytApi, igApi, ttApi) => {
     const latest = (rows, col) => { for (let i = rows.length - 1; i >= 0; i--) if (rows[i][col] != null) return rows[i][col]; return null; };
     const one = (channel, col, followers) => {
       const posted = stories.filter((s) => s[col] != null);
@@ -229,7 +229,7 @@ dash.calc('channels', {
       // Subscribers from the YouTube Data API when the GitHub job has them, else from Metricool.
       one('YouTube', 'youtube', ytApi && ytApi.length && ytApi[0].subscribers != null ? ytApi[0].subscribers : latest(ytDaily, 'subscribers')),
       one('Instagram', 'instagram', igApi && igApi.length && igApi[0].followers != null ? igApi[0].followers : latest(igDaily, 'followers')),
-      one('TikTok', 'tiktok', latest(ttDaily, 'followers')),
+      one('TikTok', 'tiktok', ttApi && ttApi.length && ttApi[0].followers != null ? ttApi[0].followers : latest(ttDaily, 'followers')),
     ].sort((a, b) => b.views - a.views);
   }
 });

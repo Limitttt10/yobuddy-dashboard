@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connect TikTok · YoBuddy dashboard</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7; --acc: #111; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111113; --fg: #f2f2f4; --muted: #a1a1a8; --line: #3a3a3f; --acc: #f2f2f4; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 560px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { color: var(--muted); margin: 0 0 16px; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--fg); font: 14px ui-monospace, Consolas, monospace; }
+  textarea { height: 90px; resize: vertical; }
+  button { margin-top: 14px; padding: 10px 18px; border: 0; border-radius: 8px; background: var(--acc); color: var(--bg); font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  ol { padding-left: 20px; } li { margin: 6px 0; }
+  .err { color: #d70015; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Connect TikTok</h1>
+  <div id="start">
+    <p>This page logs you in with TikTok and gives you a one-time code. The dashboard's GitHub job swaps that code for its own TikTok access, so your numbers can update every 3 hours.</p>
+    <label for="key">Client key from your TikTok app</label>
+    <input id="key" autocomplete="off" spellcheck="false">
+    <button id="go" type="button">Log in with TikTok</button>
+    <p id="err1" class="err"></p>
+  </div>
+  <div id="done" hidden>
+    <p>TikTok sent a code. It works once and only for a short time, so do the next steps now.</p>
+    <label for="code">Your TikTok code</label>
+    <textarea id="code" readonly></textarea>
+    <button id="copy" type="button">Copy code</button>
+    <ol>
+      <li>Open your repo on GitHub, then <b>Actions</b>, then <b>Update channel numbers</b>.</li>
+      <li>Press <b>Run workflow</b>, paste the code into <b>TikTok code</b>, and press the green <b>Run workflow</b>.</li>
+    </ol>
+  </div>
+  <p id="err2" class="err"></p>
+  <p><a href="./">Back to the dashboard</a></p>
+</main>
+<script>
+(function () {
+  var REDIRECT = location.origin + location.pathname;
+  var q = new URLSearchParams(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+  $('key').value = localStorage.getItem('yb-tt-key') || '';
+  if (q.get('error')) {
+    $('err2').textContent = 'TikTok said: ' + (q.get('error_description') || q.get('error'));
+  } else if (q.get('code')) {
+    var want = sessionStorage.getItem('yb-tt-state');
+    if (!want || want !== q.get('state')) {
+      $('err2').textContent = 'This code did not come from a login started on this page, so it is not shown. Start again below.';
+    } else {
+      sessionStorage.removeItem('yb-tt-state');
+      $('start').hidden = true; $('done').hidden = false;
+      $('code').value = q.get('code');
+      history.replaceState(null, '', REDIRECT); // keep the code out of the address bar and history
+    }
+  }
+  $('go').onclick = function () {
+    var key = $('key').value.trim();
+    if (!/^[A-Za-z0-9]+$/.test(key)) { $('err1').textContent = 'Paste the Client key from your TikTok app first.'; return; }
+    localStorage.setItem('yb-tt-key', key);
+    var state = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    sessionStorage.setItem('yb-tt-state', state);
+    location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + new URLSearchParams({
+      client_key: key, response_type: 'code', scope: 'user.info.basic,user.info.stats,video.list',
+      redirect_uri: REDIRECT, state: state
+    });
+  };
+  $('copy').onclick = function () {
+    $('code').select();
+    (navigator.clipboard ? navigator.clipboard.writeText($('code').value) : Promise.reject()).then(
+      function () { $('copy').textContent = 'Copied'; }, function () { document.execCommand('copy'); $('copy').textContent = 'Copied'; });
+  };
+})();
+</script>
+</body>
+</html>

@@ -38,6 +38,7 @@
     if (!d) { el.textContent = ''; return; }
     const api = d.sources.yt_api && d.sources.yt_api.rows && d.sources.yt_api.rows[0];
     const ig = d.sources.ig_api && d.sources.ig_api.rows && d.sources.ig_api.rows[0];
+    const tt = d.sources.tt_api && d.sources.tt_api.rows && d.sources.tt_api.rows[0];
     const mAt = d.metricoolAt || d.savedAt;
     if (el.dataset.ch === 'YouTube') {
       el.textContent = api && api.at
@@ -45,6 +46,8 @@
         : `From Metricool on ${whenShort(mAt)}, with views per Short from a vidIQ read on 15 Dec. YouTube's own numbers start with the first automatic update.`;
     } else if (el.dataset.ch === 'Instagram' && ig && ig.at) {
       el.textContent = `From Instagram, updated ${whenShort(ig.at)}. Updates every 3 hours.`;
+    } else if (el.dataset.ch === 'TikTok' && tt && tt.at) {
+      el.textContent = `From TikTok, updated ${whenShort(tt.at)}. Updates every 3 hours.`;
     } else {
       el.textContent = `From Metricool on ${whenShort(mAt)}. These numbers wait for the next Metricool update.`;
     }

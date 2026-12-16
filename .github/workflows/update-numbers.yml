@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 */3 * * *'   # every 3 hours
   workflow_dispatch:          # the "Run workflow" button on the Actions tab
+    inputs:
+      tiktok_code:
+        description: 'TikTok code (only when connecting TikTok, from tiktok.html)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -27,13 +32,23 @@ jobs:
           path: ~/.yobuddy-ig
           key: ig-token-${{ github.run_id }}
           restore-keys: ig-token-
-      - name: Get the YouTube and Instagram numbers
+      # The TikTok refresh token, encrypted with a key made from the TT_CLIENT_SECRET secret.
+      - name: Get the saved TikTok token
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.yobuddy-tt
+          key: tt-token-${{ github.run_id }}
+          restore-keys: tt-token-
+      - name: Get the YouTube, Instagram and TikTok numbers
         id: numbers
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_CODE: ${{ inputs.tiktok_code }}
         run: node tools/update.js
       - name: Keep the renewed Instagram token
         if: always() && steps.numbers.outputs.ig_token_saved == 'true'
@@ -41,6 +56,12 @@ jobs:
         with:
           path: ~/.yobuddy-ig
           key: ig-token-${{ github.run_id }}
+      - name: Keep the renewed TikTok token
+        if: always() && steps.numbers.outputs.tt_token_saved == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.yobuddy-tt
+          key: tt-token-${{ github.run_id }}
       - name: Save the numbers to the site
         if: always()
         run: |

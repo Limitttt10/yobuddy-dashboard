@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-16T15:52:59Z",
+ "savedAt": "2026-12-16T17:35:06Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -241,68 +241,76 @@
    "answer": {
     "rows": [
      [
-      "20261213215053",
+      "20261215211104",
+      "Never a pair. Always the left. 🧦🐈 Where do you think she takes them?",
+      1595,
+      68.2,
+      17.871,
+      33
+     ],
+     [
+      "20261213225053",
       "In this town, everyone has a star. Catch it, or be forgotten. ⭐ What was in Mom's jar?",
-      "1998",
-      "70.3",
-      "33.258",
-      "32"
+      1998,
+      70.3,
+      33.258,
+      33
      ],
      [
-      "20261213140821",
+      "20261213150821",
       "When it shouts, throw a cabbage. Would you have had one left?",
-      "2126",
-      "74.0",
-      "24.853",
-      "68"
+      2127,
+      74,
+      24.838,
+      69
      ],
      [
-      "20261213123251",
+      "20261213133251",
       "In my town, the lost and found gets your things before you lose them. 🟡",
-      "2619",
-      "75.2",
-      "29.158",
-      "33"
+      2621,
+      75.2,
+      29.178,
+      34
      ],
      [
-      "20261212200622",
+      "20261212210622",
       "In my town, a rope hangs from the sky. Nobody knows what holds it. 🪢☁️",
-      "2651",
-      "72.7",
-      "29.852",
-      "43"
+      2651,
+      72.7,
+      29.852,
+      43
      ],
      [
-      "20261212190954",
+      "20261212200954",
       "In my town, the bread only rises if you tell the truth. 🍞",
-      "2177",
-      "67.4",
-      "22.811",
-      "37"
+      2177,
+      67.4,
+      22.811,
+      38
      ],
      [
-      "20261212181051",
+      "20261212191051",
       "Every class photo in my town has one extra kid. 📸",
-      "2627",
-      "77.1",
-      "25.949",
-      "73"
+      2627,
+      77.1,
+      25.949,
+      74
      ],
      [
-      "20261212151037",
-      "The lighthouse in my town doesn't guide ships. It counts people. 🔔 412 of us. Last Friday, it rang 413.",
-      "1985",
-      "68.7",
-      "29.902",
-      "48"
+      "20261212161037",
+      "The lighthouse in my town doesn't guide ships. It counts people. 🔔",
+      1985,
+      68.7,
+      29.902,
+      49
      ],
      [
-      "20261211210654",
+      "20261211220654",
       "In this town, the cistern wall sings, If it sings your name, answer fast",
-      "2142",
-      "67.9",
-      "21.277",
-      "48"
+      2142,
+      67.9,
+      21.277,
+      48
      ]
     ]
    }
@@ -769,14 +777,14 @@
      "video_id": "K4nqz-U5VQg",
      "published": "2026-12-12",
      "seconds": 45,
-     "views": 4333
+     "views": 4334
     },
     {
      "title": "In This Town, Everyone Has a Star ⭐",
      "video_id": "_ZJHIjQ8vY0",
      "published": "2026-12-13",
      "seconds": 53,
-     "views": 2208
+     "views": 2207
     },
     {
      "title": "In this town, the cistern wall sings. If it sings your name, answer fast",
@@ -818,28 +826,38 @@
      "video_id": "yBfHiD6PVp0",
      "published": "2026-12-15",
      "seconds": 45,
-     "views": 1116
+     "views": 1118
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-16T15:52:59Z",
+     "at": "2026-12-16T17:35:06Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 40,
      "channel_views": 19245,
      "videos": 9
     }
    ]
+  },
+  "ig_api": {
+   "rows": [
+    {
+     "at": "2026-12-16T17:35:06Z",
+     "followers": 3,
+     "posts": 9,
+     "reels": 9
+    }
+   ]
   }
  },
  "previous": {
-  "savedAt": "2026-12-16T13:11:32Z",
+  "savedAt": "2026-12-16T15:52:59Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 21651,
+    "views": 21639,
     "followers": 40,
     "videos": 9
    },
@@ -1002,6 +1020,29 @@
     {
      "channel": "YouTube",
      "views": 21651,
+     "followers": 40,
+     "videos": 9
+    },
+    {
+     "channel": "Instagram",
+     "views": 18325,
+     "followers": 3,
+     "videos": 8
+    },
+    {
+     "channel": "TikTok",
+     "views": 1726,
+     "followers": 3,
+     "videos": 8
+    }
+   ]
+  },
+  {
+   "savedAt": "2026-12-16T15:52:59Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 21639,
      "followers": 40,
      "videos": 9
     },

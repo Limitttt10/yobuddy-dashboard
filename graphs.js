@@ -386,16 +386,72 @@
   });
 
   // ---------- tabs ----------
-  function show(tab) {
-    document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
-    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
-    dash._render();
+  // The highlight slides to the picked tab, the old page fades out and the new one glides in from
+  // the side it sits on, its parts one after another. Skipped for people who ask for less motion.
+  const tabs = document.querySelector('.yb-tabs');
+  const pill = tabs ? Object.assign(document.createElement('span'), {className: 'yb-tabs-pill'}) : null;
+  if (pill) { pill.setAttribute('aria-hidden', 'true'); tabs.prepend(pill); }
+  const ORDER = ['overview', 'graphs'];
+  let current = location.hash === '#graphs' ? 'graphs' : 'overview';
+  let busy = null;
+
+  function placePill(animate) {
+    const on = tabs && tabs.querySelector('[aria-selected="true"]');
+    if (!pill || !on) return;
+    if (!animate) pill.style.transition = 'none';
+    pill.style.width = `${on.offsetWidth}px`;
+    pill.style.transform = `translateX(${on.offsetLeft - 4}px)`;
+    if (!animate) { pill.offsetWidth; pill.style.transition = ''; }
   }
-  document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
-    history.replaceState(null, '', b.dataset.tab === 'graphs' ? '#graphs' : location.pathname + location.search);
-    show(b.dataset.tab);
-  }));
+
+  function setSelected(tab) {
+    document.querySelectorAll('[data-tab]').forEach((b) => {
+      b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+      b.tabIndex = b.dataset.tab === tab ? 0 : -1;
+    });
+  }
+
+  function show(tab) {
+    if (tab === current) return;
+    const from = current; current = tab;
+    setSelected(tab); placePill(true);
+    const oldP = document.querySelector(`[data-panel="${from}"]`), newP = document.querySelector(`[data-panel="${tab}"]`);
+    const dir = ORDER.indexOf(tab) > ORDER.indexOf(from) ? 1 : -1;
+    clearTimeout(busy);
+    document.querySelectorAll('[data-panel]').forEach((p) => p.classList.remove('is-leaving', 'is-entering'));
+    const swap = () => {
+      document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p !== newP; });
+      dash._render();
+      if (tab === 'overview' && window.ybCountUp) window.ybCountUp();
+      if (reduce) return;
+      newP.style.setProperty('--yb-dir', dir);
+      [...newP.children].forEach((c, i) => c.style.setProperty('--yb-i', Math.min(i, 6)));
+      newP.classList.add('is-entering');
+      busy = setTimeout(() => newP.classList.remove('is-entering'), 900);
+    };
+    if (reduce || !oldP) return swap();
+    oldP.style.setProperty('--yb-dir', dir);
+    oldP.classList.add('is-leaving');
+    busy = setTimeout(() => { oldP.classList.remove('is-leaving'); swap(); }, 180);
+  }
+
+  document.querySelectorAll('[data-tab]').forEach((b) => {
+    b.addEventListener('click', () => {
+      history.replaceState(null, '', b.dataset.tab === 'graphs' ? '#graphs' : location.pathname + location.search);
+      show(b.dataset.tab);
+    });
+    // Left and right arrows move between the tabs, as tabs usually do.
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const next = ORDER[(ORDER.indexOf(b.dataset.tab) + (e.key === 'ArrowRight' ? 1 : -1) + ORDER.length) % ORDER.length];
+      const nb = document.querySelector(`[data-tab="${next}"]`);
+      nb.focus(); nb.click();
+    });
+  });
   window.addEventListener('hashchange', () => show(location.hash === '#graphs' ? 'graphs' : 'overview'));
-  if (location.hash === '#graphs') document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== 'graphs'; }),
-    document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === 'graphs')));
+  document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== current; });
+  setSelected(current);
+  placePill(false);
+  window.addEventListener('resize', () => placePill(false));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placePill(false));
 })();

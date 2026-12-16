@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-16T01:26:44Z",
+ "savedAt": "2026-12-16T03:55:25Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -776,28 +776,28 @@
      "video_id": "_ZJHIjQ8vY0",
      "published": "2026-12-13",
      "seconds": 53,
-     "views": 2199
+     "views": 2203
     },
     {
      "title": "In this town, the cistern wall sings. If it sings your name, answer fast",
      "video_id": "6Fj0-BBtpgk",
      "published": "2026-12-11",
      "seconds": 41,
-     "views": 1536
+     "views": 1537
     },
     {
      "title": "Every Class Photo in My Town Has One Extra Kid",
      "video_id": "BZzQADwswmM",
      "published": "2026-12-12",
      "seconds": 47,
-     "views": 1519
+     "views": 1521
     },
     {
      "title": "Our Lighthouse Counts People. Last Friday It Counted One Too Many",
      "video_id": "3ZYqXNxzD78",
      "published": "2026-12-12",
      "seconds": 61,
-     "views": 1223
+     "views": 1222
     },
     {
      "title": "In My Town, the Lost and Found Knows What You'll Lose Next",
@@ -807,25 +807,25 @@
      "views": 1201
     },
     {
-     "title": "The Cat Who Steals One Sock",
-     "video_id": "yBfHiD6PVp0",
-     "published": "2026-12-15",
-     "seconds": 45,
-     "views": 1010
-    },
-    {
      "title": "The Goose Who Dresses for Tomorrow",
      "video_id": "hMf_eFrA9NE",
      "published": "2026-12-15",
      "seconds": 52,
-     "views": 940
+     "views": 1196
+    },
+    {
+     "title": "The Cat Who Steals One Sock",
+     "video_id": "yBfHiD6PVp0",
+     "published": "2026-12-15",
+     "seconds": 45,
+     "views": 1112
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-16T01:26:44Z",
+     "at": "2026-12-16T03:55:25Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 40,
      "channel_views": 19212,
@@ -835,13 +835,13 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-15T21:17:00Z",
+  "savedAt": "2026-12-16T01:26:44Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 19599,
-    "followers": 39,
-    "videos": 10
+    "views": 21190,
+    "followers": 40,
+    "videos": 9
    },
    {
     "channel": "Instagram",
@@ -889,6 +889,29 @@
      "views": 19599,
      "followers": 39,
      "videos": 10
+    },
+    {
+     "channel": "Instagram",
+     "views": 18325,
+     "followers": 3,
+     "videos": 8
+    },
+    {
+     "channel": "TikTok",
+     "views": 1726,
+     "followers": 3,
+     "videos": 8
+    }
+   ]
+  },
+  {
+   "savedAt": "2026-12-16T01:26:44Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 21190,
+     "followers": 40,
+     "videos": 9
     },
     {
      "channel": "Instagram",

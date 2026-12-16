@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-16T18:00:43Z",
+ "savedAt": "2026-12-16T18:25:57Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -769,13 +769,15 @@
      "title": "The City Called Patryk 🐇",
      "video_id": "z7tzDEHo9rU",
      "published": "2026-12-13",
+     "published_at": "2026-12-13T14:05:36Z",
      "seconds": 59,
-     "views": 7233
+     "views": 7237
     },
     {
      "title": "This Bread Only Rises If You Tell the Truth",
      "video_id": "K4nqz-U5VQg",
      "published": "2026-12-12",
+     "published_at": "2026-12-12T19:09:09Z",
      "seconds": 45,
      "views": 4333
     },
@@ -783,13 +785,15 @@
      "title": "In This Town, Everyone Has a Star ⭐",
      "video_id": "_ZJHIjQ8vY0",
      "published": "2026-12-13",
+     "published_at": "2026-12-13T21:50:15Z",
      "seconds": 53,
-     "views": 2207
+     "views": 2208
     },
     {
      "title": "In this town, the cistern wall sings. If it sings your name, answer fast",
      "video_id": "6Fj0-BBtpgk",
      "published": "2026-12-11",
+     "published_at": "2026-12-11T19:16:56Z",
      "seconds": 41,
      "views": 1537
     },
@@ -797,6 +801,7 @@
      "title": "Every Class Photo in My Town Has One Extra Kid",
      "video_id": "BZzQADwswmM",
      "published": "2026-12-12",
+     "published_at": "2026-12-12T18:08:12Z",
      "seconds": 47,
      "views": 1522
     },
@@ -804,13 +809,15 @@
      "title": "The Goose Who Dresses for Tomorrow",
      "video_id": "hMf_eFrA9NE",
      "published": "2026-12-15",
+     "published_at": "2026-12-15T21:00:03Z",
      "seconds": 52,
-     "views": 1263
+     "views": 1267
     },
     {
      "title": "Our Lighthouse Counts People. Last Friday It Counted One Too Many",
      "video_id": "3ZYqXNxzD78",
      "published": "2026-12-12",
+     "published_at": "2026-12-12T15:08:52Z",
      "seconds": 61,
      "views": 1222
     },
@@ -818,6 +825,7 @@
      "title": "In My Town, the Lost and Found Knows What You'll Lose Next",
      "video_id": "_BBaa0mvtk4",
      "published": "2026-12-13",
+     "published_at": "2026-12-13T11:00:27Z",
      "seconds": 51,
      "views": 1201
     },
@@ -825,6 +833,7 @@
      "title": "The Cat Who Steals One Sock",
      "video_id": "yBfHiD6PVp0",
      "published": "2026-12-15",
+     "published_at": "2026-12-15T20:29:11Z",
      "seconds": 45,
      "views": 1129
     }
@@ -833,7 +842,7 @@
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-16T18:00:43Z",
+     "at": "2026-12-16T18:25:57Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 40,
      "channel_views": 19245,
@@ -844,7 +853,7 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-16T18:00:43Z",
+     "at": "2026-12-16T18:25:57Z",
      "followers": 3,
      "posts": 9,
      "reels": 9
@@ -854,7 +863,7 @@
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-16T18:00:43Z",
+     "at": "2026-12-16T18:25:57Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -863,11 +872,11 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-16T17:35:06Z",
+  "savedAt": "2026-12-16T18:00:43Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 21641,
+    "views": 21647,
     "followers": 40,
     "videos": 9
    },
@@ -879,7 +888,7 @@
    },
    {
     "channel": "TikTok",
-    "views": 1726,
+    "views": 1728,
     "followers": 3,
     "videos": 8
    }
@@ -1092,6 +1101,68 @@
      "videos": 8
     }
    ]
+  },
+  {
+   "savedAt": "2026-12-16T18:00:43Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 21647,
+     "followers": 40,
+     "videos": 9
+    },
+    {
+     "channel": "Instagram",
+     "views": 19923,
+     "followers": 3,
+     "videos": 9
+    },
+    {
+     "channel": "TikTok",
+     "views": 1728,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-16T18:00:43Z",
+    "ig": "2026-12-16T18:00:43Z",
+    "tt": "2026-12-16T18:00:43Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7233,
+     "K4nqz-U5VQg": 4333,
+     "_ZJHIjQ8vY0": 2207,
+     "6Fj0-BBtpgk": 1537,
+     "BZzQADwswmM": 1522,
+     "hMf_eFrA9NE": 1263,
+     "3ZYqXNxzD78": 1222,
+     "_BBaa0mvtk4": 1201,
+     "yBfHiD6PVp0": 1129
+    },
+    "ig": {
+     "20261215211104": 1595,
+     "20261213225053": 1998,
+     "20261213150821": 2127,
+     "20261213133251": 2621,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 125,
+     "20261213150514": 146,
+     "20261213133139": 138,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 417,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
   }
  ]
 }

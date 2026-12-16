@@ -106,3 +106,4 @@
 .yb-pick[aria-pressed="true"] { border-color: var(--yb-c); color: var(--color-fg); background: color-mix(in srgb, var(--yb-c) 12%, transparent); font-weight: var(--cds-font-weight-medium); }
 .yb-more summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .yb-more summary:hover { color: var(--color-fg); }
+.yb-chart .yb-barval { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }

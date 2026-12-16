@@ -73,7 +73,7 @@
     const rows = (id) => { const s = d.sources[id] || {}; return (s.answer && s.answer.rows) || s.rows || []; };
     const stamp = (s) => { s = String(s); return new Date(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}T${s.slice(8, 10) || '12'}:${s.slice(10, 12) || '00'}:00Z`); };
     const name = (t) => {
-      let s = String(t || 'Untitled').replace(/#\S+/g, '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+      let s = String(t || 'Untitled').replace(/#\S+/g, '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
       const cut = s.search(/[.!?](\s|$)/);
       if (cut > 18) s = s.slice(0, cut);
       return s.length > 56 ? s.slice(0, 54).trim() + '…' : s;
@@ -253,7 +253,7 @@
     const days = Object.values(byDay).sort((a, b) => a.day - b.day).slice(-14);
     if (!days.length) return empty(el, 'New views per day show here once there are readings from two different days.');
     const W = Math.max(280, el.clientWidth), H = 240, m = {t: 18, r: 8, b: 28, l: 48};
-    const x0 = d3.scaleBand().domain(days.map((d, i) => i)).range([m.l, W - m.r]).paddingInner(0.3).paddingOuter(0.15);
+    const x0 = d3.scaleBand().domain(days.map((d, i) => i)).range([m.l, Math.min(W - m.r, m.l + days.length * 170)]).paddingInner(0.3).paddingOuter(0.15);
     const x1 = d3.scaleBand().domain(CH.map((c) => c.key)).range([0, x0.bandwidth()]).paddingInner(0.08);
     const max = d3.max(days, (d) => d3.max(CH, (c) => d[c.key] ? d[c.key].gain : 0)) || 1;
     const y = d3.scaleLinear().domain([0, max]).nice().range([H - m.b, m.t]);
@@ -271,6 +271,11 @@
       g.filter((d) => d[c.key] && d[c.key].gain > 0).append('path')
         .attr('transform', (d) => `translate(${x1(c.key) + (x1.bandwidth() - bw) / 2},${y(d[c.key].gain)})`)
         .attr('d', (d) => bar(Math.max(1, H - m.b - y(d[c.key].gain)))).style('fill', c.css);
+    });
+    // With only a few days, write each bar's number above it.
+    if (days.length <= 5) CH.forEach((c) => {
+      g.filter((d) => d[c.key]).append('text').attr('class', 'yb-barval').attr('text-anchor', 'middle')
+        .attr('x', x1(c.key) + x1.bandwidth() / 2).attr('y', (d) => y(Math.max(0, d[c.key].gain)) - 6).text((d) => plus(d[c.key].gain));
     });
     svg.append('line').attr('class', 'yb-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
     g.on('pointerenter pointermove', function (event, d) {

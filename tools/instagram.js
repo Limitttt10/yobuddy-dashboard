@@ -1,7 +1,10 @@
-// Instagram numbers from Meta's Instagram API with Instagram Login (graph.instagram.com). Used by tools/update.js.
-// Needs the repo secret IG_TOKEN: a long-lived token made in the Meta App Dashboard
-// (Instagram > API setup with Instagram business login > Generate token), with the
-// instagram_business_basic and instagram_business_manage_insights permissions.
+// Instagram numbers from Meta's Instagram API. Used by tools/update.js.
+// Needs the repo secret IG_TOKEN, a token made in the Meta App Dashboard. Two kinds work:
+//  - Instagram Login (graph.instagram.com): "API setup with Instagram login" > Generate token,
+//    with instagram_business_basic and instagram_business_manage_insights.
+//  - Unified Login (graph.facebook.com): "API setup with Unified login" > Generate token.
+//    The account is found with /me/assigned_instagram_accounts (or the IG_USER_ID variable).
+// The job tries Instagram Login first and falls back to Unified Login.
 //
 // Keeping the token alive: a token lasts 60 days and can be renewed once it is a day old.
 // GitHub Actions can't change a secret, so the job keeps the renewed token in the Actions
@@ -13,7 +16,8 @@ const fs = require('fs'), path = require('path'), os = require('os'), crypto = r
 const secret = (process.env.IG_TOKEN || '').trim();
 const STORE = process.env.IG_TOKEN_STORE || path.join(os.homedir(), '.yobuddy-ig', 'token.enc');
 const VERSION = process.env.IG_API_VERSION || 'v24.0';
-const API = `https://graph.instagram.com/${VERSION}/`;
+const IG_HOST = 'https://graph.instagram.com/', FB_HOST = 'https://graph.facebook.com/';
+const IG_USER_ID = (process.env.IG_USER_ID || '').trim();
 const DAY = 86400000;
 
 const keyOf = () => crypto.createHash('sha256').update('yobuddy-ig|' + secret).digest();
@@ -56,7 +60,7 @@ function stamp(iso) {
   return `${parts.year}${parts.month}${parts.day}${parts.hour === '24' ? '00' : parts.hour}${parts.minute}${parts.second}`;
 }
 
-async function reelInsights(id, token) {
+async function reelInsights(API, id, token) {
   const sets = [
     ['views', 'reach', 'ig_reels_avg_watch_time', 'total_interactions', 'reels_skip_rate'],
     ['views', 'reach', 'ig_reels_avg_watch_time', 'total_interactions'],
@@ -75,6 +79,30 @@ async function reelInsights(id, token) {
   }
 }
 
+// Which kind of token this is, and the account it reaches.
+async function findAccount(token) {
+  const fields = 'username,followers_count,media_count';
+  let igErr;
+  if (!IG_USER_ID) {
+    try {
+      const API = IG_HOST + VERSION + '/';
+      const me = await call(API + 'me', {fields: 'user_id,' + fields, access_token: token});
+      return {me, API, base: 'me'};
+    } catch (e) { igErr = e; }
+  }
+  const API = FB_HOST + VERSION + '/';
+  try {
+    let id = IG_USER_ID;
+    if (!id) {
+      const r = await call(API + 'me/assigned_instagram_accounts', {access_token: token});
+      id = r.data && r.data[0] && r.data[0].id;
+      if (!id) throw new Error('Instagram API said: no Instagram account is shared with this app');
+    }
+    const me = await call(API + id, {fields, access_token: token});
+    return {me, API, base: id};
+  } catch (e) { throw e; }
+}
+
 module.exports = async function updateInstagram(old, next, at) {
   if (!secret) return null;
   mask(secret);
@@ -84,15 +112,17 @@ module.exports = async function updateInstagram(old, next, at) {
   const candidates = [];
   if (stored && stored.token && stored.token !== secret) candidates.push({token: stored.token, renewedAt: stored.renewedAt});
   candidates.push({token: secret, renewedAt: stored && stored.token === secret ? stored.renewedAt : null});
-  let me, use;
+  let me, use, API, base, lastErr;
   for (const c of candidates) {
     mask(c.token);
-    try { me = await call(API + 'me', {fields: 'user_id,username,followers_count,media_count', access_token: c.token}); use = c; break; }
-    catch (e) { if (c === candidates[candidates.length - 1]) throw new Error(e.message + ' The Instagram token may have run out: make a new one in the Meta App Dashboard and put it in the IG_TOKEN secret.'); }
+    const got = await findAccount(c.token).catch((e) => { lastErr = e; return null; });
+    if (got) { ({me, API, base} = got); use = c; break; }
   }
+  if (!use) throw new Error(lastErr.message + ' The Instagram token may have run out: make a new one in the Meta App Dashboard and put it in the IG_TOKEN secret.');
 
-  // 2. Renew the token once a day, so it never reaches its 60 days.
-  if (!use.renewedAt || Date.now() - Date.parse(use.renewedAt) > DAY) {
+  // 2. Renew an Instagram Login token once a day, so it never reaches its 60 days.
+  // (A Unified Login token's lifetime is set in its configuration and has no renew call here.)
+  if (API.startsWith(IG_HOST) && (!use.renewedAt || Date.now() - Date.parse(use.renewedAt) > DAY)) {
     try {
       const r = await call('https://graph.instagram.com/refresh_access_token', {grant_type: 'ig_refresh_token', access_token: use.token});
       if (r.access_token) {
@@ -109,11 +139,11 @@ module.exports = async function updateInstagram(old, next, at) {
 
   // 3. Recent posts (up to 200), keeping the Reels.
   const media = [];
-  let p = await call(API + 'me/media', {fields: 'id,caption,media_product_type,media_type,timestamp', limit: 50, access_token: use.token});
+  let p = await call(API + base + '/media', {fields: 'id,caption,media_product_type,media_type,timestamp', limit: 50, access_token: use.token});
   media.push(...(p.data || []));
   while (p.paging && p.paging.next && media.length < 200) {
     const nextUrl = p.paging.next;
-    if (!nextUrl.startsWith('https://graph.instagram.com/')) break; // only follow Instagram's own paging links
+    if (!nextUrl.startsWith(API.slice(0, API.indexOf('/', 8) + 1))) break; // only follow Meta's own paging links
     p = await call(nextUrl);
     media.push(...(p.data || []));
   }
@@ -122,7 +152,7 @@ module.exports = async function updateInstagram(old, next, at) {
   // 4. Each Reel's views, watch time and interactions.
   const rows = [];
   for (const m of reels) {
-    const ins = await reelInsights(m.id, use.token);
+    const ins = await reelInsights(API, m.id, use.token);
     let watch = ins.ig_reels_avg_watch_time;
     if (watch != null && watch > 300) watch = watch / 1000; // the API gives milliseconds
     const viewRate = ins.reels_skip_rate == null ? null : Math.round((100 - ins.reels_skip_rate) * 10) / 10;

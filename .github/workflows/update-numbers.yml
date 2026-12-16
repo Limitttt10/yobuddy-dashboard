@@ -33,6 +33,7 @@ jobs:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
         run: node tools/update.js
       - name: Keep the renewed Instagram token
         if: always() && steps.numbers.outputs.ig_token_saved == 'true'

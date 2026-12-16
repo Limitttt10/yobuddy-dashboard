@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YoBuddy channel dashboard</title>
 <meta name="description" content="How each YoBuddy animated story is doing on YouTube, Instagram and TikTok.">
-<link rel="stylesheet" href="base.css?v=202612161800">
-<link rel="stylesheet" href="style.css?v=202612161800">
+<link rel="stylesheet" href="base.css?v=202612161815">
+<link rel="stylesheet" href="style.css?v=202612161815">
 </head>
 <body>
 <div class="yb" data-read lang="en">
@@ -16,6 +16,13 @@
     <h1 class="yb-title">How each story is landing on YouTube, Instagram and TikTok</h1>
     <p class="yb-lede"><b data-draw="topstory" class="dash-skeleton" data-source="stories" data-field="story" data-row="0">—</b> is your strongest story so far, with <b data-draw="topstory-total" class="dash-skeleton" data-source="stories" data-field="total" data-row="0">—</b> views across the three channels. <b data-draw="leader" class="dash-skeleton" data-source="channels" data-field="channel" data-row="0">—</b> brings the most views overall.</p>
   </header>
+
+  <nav class="yb-tabs" role="tablist" aria-label="Dashboard views">
+    <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button type="button" role="tab" data-tab="graphs" aria-selected="false">Graphs</button>
+  </nav>
+
+  <div class="yb-tabpanel" data-panel="overview" role="tabpanel">
 
   <aside class="yb-alert" id="alert" role="status" hidden>
     <span class="yb-alert-icon" aria-hidden="true">!</span>
@@ -118,14 +125,113 @@
       </table>
     </div>
   </section>
+  </div>
+
+  <div class="yb-tabpanel" data-panel="graphs" role="tabpanel" hidden>
+    <section class="yb-tiles" data-draw="g-tiles" aria-label="The last 24 hours on each channel"></section>
+
+    <section class="yb-panel" id="g-views-panel">
+      <div class="yb-panel-head">
+        <div>
+          <h2 class="yb-h2">Views over time</h2>
+          <p class="yb-sub">Total views on each channel at every update. Point at the chart to see the numbers at that time. Instagram and TikTok have one early reading from 15 Dec, then update every 3 hours from 16 Dec.</p>
+        </div>
+        <ul class="yb-legend" aria-label="Channels">
+          <li><span class="yb-sw" data-ch="yt" aria-hidden="true"></span>YouTube</li>
+          <li><span class="yb-sw" data-ch="ig" aria-hidden="true"></span>Instagram</li>
+          <li><span class="yb-sw" data-ch="tt" aria-hidden="true"></span>TikTok</li>
+        </ul>
+      </div>
+      <div class="yb-chart yb-chart-auto" data-draw="g-views"></div>
+    </section>
+
+    <section class="yb-panel">
+      <div class="yb-panel-head">
+        <div>
+          <h2 class="yb-h2">New views each day</h2>
+          <p class="yb-sub">How many views each channel gained in a day, from its last reading the day before to its last reading that day.</p>
+        </div>
+        <ul class="yb-legend" aria-label="Channels">
+          <li><span class="yb-sw" data-ch="yt" aria-hidden="true"></span>YouTube</li>
+          <li><span class="yb-sw" data-ch="ig" aria-hidden="true"></span>Instagram</li>
+          <li><span class="yb-sw" data-ch="tt" aria-hidden="true"></span>TikTok</li>
+        </ul>
+      </div>
+      <div class="yb-chart yb-chart-auto" data-draw="g-daily"></div>
+    </section>
+
+    <section class="yb-panel">
+      <div class="yb-panel-head">
+        <div>
+          <h2 class="yb-h2">Subscribers and followers over time</h2>
+          <p class="yb-sub">YouTube subscribers and Instagram and TikTok followers at every update.</p>
+        </div>
+        <ul class="yb-legend" aria-label="Channels">
+          <li><span class="yb-sw" data-ch="yt" aria-hidden="true"></span>YouTube</li>
+          <li><span class="yb-sw" data-ch="ig" aria-hidden="true"></span>Instagram</li>
+          <li><span class="yb-sw" data-ch="tt" aria-hidden="true"></span>TikTok</li>
+        </ul>
+      </div>
+      <div class="yb-chart yb-chart-auto" data-draw="g-followers"></div>
+    </section>
+
+    <section class="yb-panel">
+      <div class="yb-panel-head">
+        <div>
+          <h2 class="yb-h2">Every video on one channel</h2>
+          <p class="yb-sub">Views for each video, biggest first, with the views it has averaged each day since it was posted. Point at a video for its likes, watch time and more.</p>
+        </div>
+        <div class="yb-picks" data-draw="g-pick" role="group" aria-label="Pick a channel"></div>
+      </div>
+      <div class="yb-chart yb-chart-auto" data-draw="g-videos"></div>
+      <details class="yb-more">
+        <summary>Show every number as a table</summary>
+        <div class="yb-scroll" data-draw="g-videotable"></div>
+      </details>
+    </section>
+
+    <section class="yb-panel">
+      <div class="yb-panel-head">
+        <div>
+          <h2 class="yb-h2">Each video over time</h2>
+          <p class="yb-sub">Views on each video of the channel picked above, at every update. The three biggest are named; point at the chart for the rest. Lines start from 16 Dec, 18:00.</p>
+        </div>
+        <div class="yb-picks" data-draw="g-pick" role="group" aria-label="Pick a channel"></div>
+      </div>
+      <div class="yb-chart yb-chart-auto" data-draw="g-videotime"></div>
+    </section>
+
+    <section class="yb-panel">
+      <details class="yb-more">
+        <summary>Every update as a table</summary>
+        <div class="yb-scroll">
+          <table class="yb-table">
+            <thead>
+              <tr>
+                <th scope="col">When</th>
+                <th scope="col" class="num">YouTube views</th>
+                <th scope="col" class="num">Subscribers</th>
+                <th scope="col" class="num">Instagram views</th>
+                <th scope="col" class="num">Followers</th>
+                <th scope="col" class="num">TikTok views</th>
+                <th scope="col" class="num">Followers</th>
+              </tr>
+            </thead>
+            <tbody data-draw="g-history"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </div>
   <p class="yb-foot">YoBuddy · YouTube, Instagram and TikTok numbers come straight from each app.</p>
 </div>
-<script src="d3.min.js?v=202612161800"></script>
-<script src="dash.js?v=202612161800"></script>
-<script src="data.js?v=202612161800"></script>
-<script src="draw.js?v=202612161800"></script>
-<script src="extras.js?v=202612161800"></script>
-<script src="data-embed.js?v=202612161800"></script>
-<script src="boot.js?v=202612161800"></script>
+<script src="d3.min.js?v=202612161815"></script>
+<script src="dash.js?v=202612161815"></script>
+<script src="data.js?v=202612161815"></script>
+<script src="draw.js?v=202612161815"></script>
+<script src="extras.js?v=202612161815"></script>
+<script src="graphs.js?v=202612161815"></script>
+<script src="data-embed.js?v=202612161815"></script>
+<script src="boot.js?v=202612161815"></script>
 </body>
 </html>

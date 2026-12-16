@@ -23,10 +23,27 @@ function channelsOf(data) {
   return get('channels').map((c) => ({channel: c.channel, views: c.views, followers: c.followers, videos: c.videos}));
 }
 
+// Each video's views at one reading, for the Graphs tab: YouTube by video id, Instagram and TikTok
+// by the time the video was posted (Metricool-style stamp). Small on purpose, it is kept for every update.
+function videosOf(data) {
+  const rows = (id) => { const s = data.sources[id] || {}; return (s.answer && s.answer.rows) || s.rows || []; };
+  const yt = {}, ig = {}, tt = {};
+  rows('yt_views').forEach((r) => { if (r.video_id) yt[r.video_id] = Number(r.views) || 0; });
+  rows('ig_reels').forEach((r) => { if (r[0]) ig[String(r[0])] = Number(r[2]) || 0; });
+  rows('tt_videos').forEach((r) => { if (r[0]) tt[String(r[0])] = Number(r[3]) || 0; });
+  return {yt, ig, tt};
+}
+// When each channel's own numbers were last read, so a repeated old number is not drawn as a new reading.
+function readAt(data) {
+  const at = (id) => { const s = data.sources[id]; return s && s.rows && s.rows[0] && s.rows[0].at || null; };
+  return {yt: at('yt_api'), ig: at('ig_api'), tt: at('tt_api')};
+}
+
 // next: the new data.json object (with savedAt and sources). old: the one it replaces.
 function save(old, next) {
   next.previous = {savedAt: old.savedAt, channels: channelsOf(old)};
-  next.history = [...(old.history || []), {savedAt: old.savedAt, channels: next.previous.channels}].slice(-60);
+  // About 50 days of readings at one every 3 hours.
+  next.history = [...(old.history || []), {savedAt: old.savedAt, channels: next.previous.channels, at: readAt(old), v: videosOf(old)}].slice(-400);
   const nowCh = channelsOf(next);
   fs.writeFileSync(dataFile, JSON.stringify(next, null, 1) + '\n');
   // The page shows these numbers at once from data-embed.js, even if data.json can't be fetched.
@@ -46,4 +63,4 @@ function save(old, next) {
 }
 
 const nowIso = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
-module.exports = {readData, channelsOf, save, nowIso};
+module.exports = {readData, channelsOf, videosOf, readAt, save, nowIso};

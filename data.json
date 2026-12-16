@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-16T18:57:45Z",
+ "savedAt": "2026-12-16T21:53:07Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -241,6 +241,14 @@
    "answer": {
     "rows": [
      [
+      "20261216210732",
+      "112 windows. Same order every night. Until tonight. 🦉 Would you have noticed?",
+      362,
+      56.9,
+      19.315,
+      10
+     ],
+     [
       "20261215211104",
       "Never a pair. Always the left. 🧦🐈 Where do you think she takes them?",
       1595,
@@ -267,9 +275,9 @@
      [
       "20261213133251",
       "In my town, the lost and found gets your things before you lose them. 🟡",
-      2621,
+      2622,
       75.2,
-      29.178,
+      29.165,
       34
      ],
      [
@@ -819,7 +827,7 @@
      "published": "2026-12-12",
      "published_at": "2026-12-12T15:08:52Z",
      "seconds": 61,
-     "views": 1222
+     "views": 1220
     },
     {
      "title": "In My Town, the Lost and Found Knows What You'll Lose Next",
@@ -836,34 +844,42 @@
      "published_at": "2026-12-15T20:29:11Z",
      "seconds": 45,
      "views": 1118
+    },
+    {
+     "title": "The Owl Who Counts the Lights",
+     "video_id": "Z6bT6quzcO0",
+     "published": "2026-12-16",
+     "published_at": "2026-12-16T20:07:37Z",
+     "seconds": 45,
+     "views": 479
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-16T18:57:45Z",
+     "at": "2026-12-16T21:53:07Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
-     "subscribers": 40,
+     "subscribers": 42,
      "channel_views": 21651,
-     "videos": 9
+     "videos": 10
     }
    ]
   },
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-16T18:57:45Z",
+     "at": "2026-12-16T21:53:07Z",
      "followers": 3,
-     "posts": 9,
-     "reels": 9
+     "posts": 10,
+     "reels": 10
     }
    ]
   },
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-16T18:57:45Z",
+     "at": "2026-12-16T21:53:07Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -872,11 +888,11 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-16T18:25:57Z",
+  "savedAt": "2026-12-16T18:57:45Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 21656,
+    "views": 21642,
     "followers": 40,
     "videos": 9
    },
@@ -1202,6 +1218,68 @@
      "3ZYqXNxzD78": 1222,
      "_BBaa0mvtk4": 1201,
      "yBfHiD6PVp0": 1129
+    },
+    "ig": {
+     "20261215211104": 1595,
+     "20261213225053": 1998,
+     "20261213150821": 2127,
+     "20261213133251": 2621,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 125,
+     "20261213150514": 146,
+     "20261213133139": 138,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 417,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-16T18:57:45Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 21642,
+     "followers": 40,
+     "videos": 9
+    },
+    {
+     "channel": "Instagram",
+     "views": 19923,
+     "followers": 3,
+     "videos": 9
+    },
+    {
+     "channel": "TikTok",
+     "views": 1728,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-16T18:57:45Z",
+    "ig": "2026-12-16T18:57:45Z",
+    "tt": "2026-12-16T18:57:45Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7237,
+     "K4nqz-U5VQg": 4334,
+     "_ZJHIjQ8vY0": 2208,
+     "6Fj0-BBtpgk": 1537,
+     "BZzQADwswmM": 1522,
+     "hMf_eFrA9NE": 1263,
+     "3ZYqXNxzD78": 1222,
+     "_BBaa0mvtk4": 1201,
+     "yBfHiD6PVp0": 1118
     },
     "ig": {
      "20261215211104": 1595,

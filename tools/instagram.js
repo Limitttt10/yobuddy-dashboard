@@ -151,8 +151,11 @@ module.exports = async function updateInstagram(old, next, at) {
 
   // 4. Each Reel's views, watch time and interactions.
   const rows = [];
+  let insightsErr = null;
   for (const m of reels) {
-    const ins = await reelInsights(API, m.id, use.token);
+    let ins;
+    try { ins = await reelInsights(API, m.id, use.token); }
+    catch (e) { insightsErr = e; continue; } // e.g. the token lacks instagram_manage_insights
     let watch = ins.ig_reels_avg_watch_time;
     if (watch != null && watch > 300) watch = watch / 1000; // the API gives milliseconds
     const viewRate = ins.reels_skip_rate == null ? null : Math.round((100 - ins.reels_skip_rate) * 10) / 10;
@@ -160,7 +163,9 @@ module.exports = async function updateInstagram(old, next, at) {
       ins.views, viewRate, watch == null ? null : Math.round(watch * 1000) / 1000, ins.total_interactions == null ? null : ins.total_interactions]);
   }
 
-  next.sources.ig_reels = {args: {metrics: ['IGRE02', 'IGRE03', 'IGRE23', 'IGRE28', 'IGRE24', 'IGRE09']}, answer: {rows}};
-  next.sources.ig_api = {rows: [{at, followers: me.followers_count == null ? null : Number(me.followers_count), posts: me.media_count == null ? null : Number(me.media_count), reels: rows.length}]};
-  return `Instagram: ${rows.length} Reels, ${me.followers_count} followers`;
+  // Without Reel numbers (no insights permission yet), keep the Reels table as it was and still save followers.
+  if (rows.length || !insightsErr) next.sources.ig_reels = {args: {metrics: ['IGRE02', 'IGRE03', 'IGRE23', 'IGRE28', 'IGRE24', 'IGRE09']}, answer: {rows}};
+  else console.log('::warning::Instagram Reel numbers were not read (' + insightsErr.message + '). Followers were still updated. The token may need the instagram_manage_insights permission.');
+  next.sources.ig_api = {rows: [{at, followers: me.followers_count == null ? null : Number(me.followers_count), posts: me.media_count == null ? null : Number(me.media_count), reels: rows.length || reels.length}]};
+  return `Instagram: ${rows.length} of ${reels.length} Reels read, ${me.followers_count} followers`;
 };

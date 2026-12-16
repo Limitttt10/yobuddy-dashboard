@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-16T17:35:06Z",
+ "savedAt": "2026-12-16T18:00:43Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -301,7 +301,7 @@
       "The lighthouse in my town doesn't guide ships. It counts people. 🔔",
       1985,
       68.7,
-      29.902,
+      29.964,
       49
      ],
      [
@@ -330,7 +330,7 @@
    "answer": {
     "rows": [
      [
-      "20261213214916",
+      "20261213224916",
       "In this town, never open Mom's jar ⭐",
       "52",
       "125",
@@ -339,7 +339,7 @@
       "0"
      ],
      [
-      "20261213140514",
+      "20261213150514",
       "When it shouts, throw a cabbage. Would you have had one left?",
       "58",
       "146",
@@ -348,16 +348,16 @@
       "0"
      ],
      [
-      "20261213123139",
+      "20261213133139",
       "the lost and found in my town knows what you'll lose next 🟡 did you see her at the window?",
       "50",
-      "137",
+      "138",
       "3",
       "0",
       "0"
      ],
      [
-      "20261212200310",
+      "20261212210310",
       "we climbed the rope in the sky. there was a whole town up there 🪢 wait for the ending",
       "41",
       "150",
@@ -366,16 +366,16 @@
       "0"
      ],
      [
-      "20261212190817",
+      "20261212200817",
       "the bread in my town knows when you're lying 🍞 wait for what the mayor says",
       "44",
-      "167",
+      "168",
       "7",
       "0",
       "0"
      ],
      [
-      "20261212180424",
+      "20261212190424",
       "every class photo in my town has one extra kid 📸 look at the window at the end",
       "46",
       "417",
@@ -384,7 +384,7 @@
       "0"
      ],
      [
-      "20261212150814",
+      "20261212160814",
       "412 people live in my town. the bell rang 413 times. 🔔 wait for the last ring",
       "60",
       "436",
@@ -393,7 +393,7 @@
       "0"
      ],
      [
-      "20261211200013",
+      "20261211210013",
       "In this town, the cistern wall sings. If it sings your name, answer fast",
       "40",
       "148",
@@ -777,7 +777,7 @@
      "video_id": "K4nqz-U5VQg",
      "published": "2026-12-12",
      "seconds": 45,
-     "views": 4334
+     "views": 4333
     },
     {
      "title": "In This Town, Everyone Has a Star ⭐",
@@ -805,7 +805,7 @@
      "video_id": "hMf_eFrA9NE",
      "published": "2026-12-15",
      "seconds": 52,
-     "views": 1267
+     "views": 1263
     },
     {
      "title": "Our Lighthouse Counts People. Last Friday It Counted One Too Many",
@@ -826,14 +826,14 @@
      "video_id": "yBfHiD6PVp0",
      "published": "2026-12-15",
      "seconds": 45,
-     "views": 1118
+     "views": 1129
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-16T17:35:06Z",
+     "at": "2026-12-16T18:00:43Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 40,
      "channel_views": 19245,
@@ -844,28 +844,38 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-16T17:35:06Z",
+     "at": "2026-12-16T18:00:43Z",
      "followers": 3,
      "posts": 9,
      "reels": 9
     }
    ]
+  },
+  "tt_api": {
+   "rows": [
+    {
+     "at": "2026-12-16T18:00:43Z",
+     "followers": 3,
+     "likes": 56,
+     "videos": 8
+    }
+   ]
   }
  },
  "previous": {
-  "savedAt": "2026-12-16T15:52:59Z",
+  "savedAt": "2026-12-16T17:35:06Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 21639,
+    "views": 21641,
     "followers": 40,
     "videos": 9
    },
    {
     "channel": "Instagram",
-    "views": 18325,
+    "views": 19923,
     "followers": 3,
-    "videos": 8
+    "videos": 9
    },
    {
     "channel": "TikTok",
@@ -1051,6 +1061,29 @@
      "views": 18325,
      "followers": 3,
      "videos": 8
+    },
+    {
+     "channel": "TikTok",
+     "views": 1726,
+     "followers": 3,
+     "videos": 8
+    }
+   ]
+  },
+  {
+   "savedAt": "2026-12-16T17:35:06Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 21641,
+     "followers": 40,
+     "videos": 9
+    },
+    {
+     "channel": "Instagram",
+     "views": 19923,
+     "followers": 3,
+     "videos": 9
     },
     {
      "channel": "TikTok",

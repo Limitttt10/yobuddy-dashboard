@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-16T10:03:56Z",
+ "savedAt": "2026-12-16T13:11:32Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -762,7 +762,7 @@
      "video_id": "z7tzDEHo9rU",
      "published": "2026-12-13",
      "seconds": 59,
-     "views": 7232
+     "views": 7233
     },
     {
      "title": "This Bread Only Rises If You Tell the Truth",
@@ -797,7 +797,7 @@
      "video_id": "hMf_eFrA9NE",
      "published": "2026-12-15",
      "seconds": 52,
-     "views": 1265
+     "views": 1267
     },
     {
      "title": "Our Lighthouse Counts People. Last Friday It Counted One Too Many",
@@ -818,14 +818,14 @@
      "video_id": "yBfHiD6PVp0",
      "published": "2026-12-15",
      "seconds": 45,
-     "views": 1127
+     "views": 1129
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-16T10:03:56Z",
+     "at": "2026-12-16T13:11:32Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 40,
      "channel_views": 19245,
@@ -835,11 +835,11 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-16T07:14:20Z",
+  "savedAt": "2026-12-16T10:03:56Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 21622,
+    "views": 21646,
     "followers": 40,
     "videos": 9
    },
@@ -956,6 +956,29 @@
     {
      "channel": "YouTube",
      "views": 21622,
+     "followers": 40,
+     "videos": 9
+    },
+    {
+     "channel": "Instagram",
+     "views": 18325,
+     "followers": 3,
+     "videos": 8
+    },
+    {
+     "channel": "TikTok",
+     "views": 1726,
+     "followers": 3,
+     "videos": 8
+    }
+   ]
+  },
+  {
+   "savedAt": "2026-12-16T10:03:56Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 21646,
      "followers": 40,
      "videos": 9
     },

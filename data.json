@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-17T01:15:05Z",
+ "savedAt": "2026-12-17T03:54:37Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -243,10 +243,10 @@
      [
       "20261216210732",
       "112 windows. Same order every night. Until tonight. 🦉 Would you have noticed?",
-      1510,
-      64,
-      23.255,
-      33
+      1579,
+      63.6,
+      23.074,
+      34
      ],
      [
       "20261215211104",
@@ -779,7 +779,7 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T14:05:36Z",
      "seconds": 59,
-     "views": 7237
+     "views": 7232
     },
     {
      "title": "This Bread Only Rises If You Tell the Truth",
@@ -838,29 +838,29 @@
      "views": 1205
     },
     {
-     "title": "The Cat Who Steals One Sock",
-     "video_id": "yBfHiD6PVp0",
-     "published": "2026-12-15",
-     "published_at": "2026-12-15T20:29:11Z",
-     "seconds": 45,
-     "views": 1132
-    },
-    {
      "title": "The Owl Who Counts the Lights",
      "video_id": "Z6bT6quzcO0",
      "published": "2026-12-16",
      "published_at": "2026-12-16T20:07:37Z",
      "seconds": 45,
-     "views": 1121
+     "views": 1142
+    },
+    {
+     "title": "The Cat Who Steals One Sock",
+     "video_id": "yBfHiD6PVp0",
+     "published": "2026-12-15",
+     "published_at": "2026-12-15T20:29:11Z",
+     "seconds": 45,
+     "views": 1134
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-17T01:15:05Z",
+     "at": "2026-12-17T03:54:37Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
-     "subscribers": 41,
+     "subscribers": 44,
      "channel_views": 21651,
      "videos": 10
     }
@@ -869,7 +869,7 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-17T01:15:05Z",
+     "at": "2026-12-17T03:54:37Z",
      "followers": 3,
      "posts": 10,
      "reels": 10
@@ -879,7 +879,7 @@
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-17T01:15:05Z",
+     "at": "2026-12-17T03:54:37Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -888,17 +888,17 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-16T21:53:07Z",
+  "savedAt": "2026-12-17T01:15:05Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 22119,
-    "followers": 42,
+    "views": 22821,
+    "followers": 41,
     "videos": 10
    },
    {
     "channel": "Instagram",
-    "views": 20286,
+    "views": 21436,
     "followers": 3,
     "videos": 10
    },
@@ -1349,6 +1349,70 @@
      "20261215211104": 1595,
      "20261213225053": 1998,
      "20261213150821": 2127,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 125,
+     "20261213150514": 146,
+     "20261213133139": 138,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 417,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-17T01:15:05Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 22821,
+     "followers": 41,
+     "videos": 10
+    },
+    {
+     "channel": "Instagram",
+     "views": 21436,
+     "followers": 3,
+     "videos": 10
+    },
+    {
+     "channel": "TikTok",
+     "views": 1728,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-17T01:15:05Z",
+    "ig": "2026-12-17T01:15:05Z",
+    "tt": "2026-12-17T01:15:05Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7237,
+     "K4nqz-U5VQg": 4338,
+     "_ZJHIjQ8vY0": 2213,
+     "6Fj0-BBtpgk": 1541,
+     "BZzQADwswmM": 1526,
+     "hMf_eFrA9NE": 1286,
+     "3ZYqXNxzD78": 1222,
+     "_BBaa0mvtk4": 1205,
+     "yBfHiD6PVp0": 1132,
+     "Z6bT6quzcO0": 1121
+    },
+    "ig": {
+     "20261216210732": 1510,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2128,
      "20261213133251": 2622,
      "20261212210622": 2651,
      "20261212200954": 2177,

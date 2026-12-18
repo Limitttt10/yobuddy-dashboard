@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-17T21:50:59Z",
+ "savedAt": "2026-12-18T01:13:23Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -241,12 +241,20 @@
    "answer": {
     "rows": [
      [
+      "20261217225227",
+      "He used to dress for tomorrow. Now he dresses for yesterday. 🪿 Part 2",
+      178,
+      45.9,
+      7.343,
+      4
+     ],
+     [
       "20261217215138",
       "Too slow. Too small. Never chosen. 🦌 Why do you think he keeps the lantern?",
-      179,
-      68,
-      13.329,
-      4
+      264,
+      62.9,
+      13.497,
+      10
      ],
      [
       "20261216210732",
@@ -787,7 +795,7 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T14:05:36Z",
      "seconds": 59,
-     "views": 7235
+     "views": 7237
     },
     {
      "title": "This Bread Only Rises If You Tell the Truth",
@@ -803,7 +811,7 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T21:50:15Z",
      "seconds": 53,
-     "views": 2214
+     "views": 2213
     },
     {
      "title": "In this town, the cistern wall sings. If it sings your name, answer fast",
@@ -843,7 +851,7 @@
      "published": "2026-12-16",
      "published_at": "2026-12-16T20:07:37Z",
      "seconds": 45,
-     "views": 1241
+     "views": 1243
     },
     {
      "title": "Our Lighthouse Counts People. Last Friday It Counted One Too Many",
@@ -867,7 +875,7 @@
      "published": "2026-12-17",
      "published_at": "2026-12-17T20:52:17Z",
      "seconds": 45,
-     "views": 554
+     "views": 1187
     },
     {
      "title": "The Goose Who Dresses for Yesterday (Part 2)",
@@ -875,16 +883,16 @@
      "published": "2026-12-17",
      "published_at": "2026-12-17T20:53:20Z",
      "seconds": 45,
-     "views": 286
+     "views": 1171
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-17T21:50:59Z",
+     "at": "2026-12-18T01:13:23Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
-     "subscribers": 47,
+     "subscribers": 48,
      "channel_views": 22936,
      "videos": 12
     }
@@ -893,17 +901,17 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-17T21:50:59Z",
+     "at": "2026-12-18T01:13:23Z",
      "followers": 3,
-     "posts": 11,
-     "reels": 11
+     "posts": 12,
+     "reels": 12
     }
    ]
   },
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-17T21:50:59Z",
+     "at": "2026-12-18T01:13:23Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -912,19 +920,19 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-17T18:58:37Z",
+  "savedAt": "2026-12-17T21:50:59Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 23222,
-    "followers": 44,
-    "videos": 10
+    "views": 24064,
+    "followers": 47,
+    "videos": 12
    },
    {
     "channel": "Instagram",
-    "views": 21521,
+    "views": 21700,
     "followers": 3,
-    "videos": 10
+    "videos": 11
    },
    {
     "channel": "TikTok",
@@ -1817,6 +1825,73 @@
      "_BBaa0mvtk4": 1205
     },
     "ig": {
+     "20261216210732": 1595,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2128,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 125,
+     "20261213150514": 146,
+     "20261213133139": 139,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 417,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-17T21:50:59Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 24064,
+     "followers": 47,
+     "videos": 12
+    },
+    {
+     "channel": "Instagram",
+     "views": 21700,
+     "followers": 3,
+     "videos": 11
+    },
+    {
+     "channel": "TikTok",
+     "views": 1729,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-17T21:50:59Z",
+    "ig": "2026-12-17T21:50:59Z",
+    "tt": "2026-12-17T21:50:59Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7235,
+     "K4nqz-U5VQg": 4338,
+     "_ZJHIjQ8vY0": 2214,
+     "6Fj0-BBtpgk": 1546,
+     "BZzQADwswmM": 1526,
+     "yBfHiD6PVp0": 1404,
+     "hMf_eFrA9NE": 1290,
+     "Z6bT6quzcO0": 1241,
+     "3ZYqXNxzD78": 1225,
+     "_BBaa0mvtk4": 1205,
+     "WwmJ4-_yO-I": 554,
+     "xIIByurhVXY": 286
+    },
+    "ig": {
+     "20261217215138": 179,
      "20261216210732": 1595,
      "20261215211104": 1596,
      "20261213225053": 1998,

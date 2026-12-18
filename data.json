@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-18T19:00:09Z",
+ "savedAt": "2026-12-18T21:48:29Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -241,6 +241,14 @@
    "answer": {
     "rows": [
      [
+      "20261218222825",
+      "One loaf too many, every night. 🍞 Who do you think takes it?",
+      0,
+      100,
+      0,
+      0
+     ],
+     [
       "20261217225227",
       "He used to dress for tomorrow. Now he dresses for yesterday. 🪿 Part 2",
       182,
@@ -251,9 +259,9 @@
      [
       "20261217215138",
       "Too slow. Too small. Never chosen. 🦌 Why do you think he keeps the lantern?",
-      295,
-      61.5,
-      13.212,
+      298,
+      61.3,
+      13.162,
       10
      ],
      [
@@ -795,7 +803,7 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T14:05:36Z",
      "seconds": 59,
-     "views": 7238
+     "views": 7240
     },
     {
      "title": "This Bread Only Rises If You Tell the Truth",
@@ -803,7 +811,7 @@
      "published": "2026-12-12",
      "published_at": "2026-12-12T19:09:09Z",
      "seconds": 45,
-     "views": 4338
+     "views": 4339
     },
     {
      "title": "In This Town, Everyone Has a Star ⭐",
@@ -827,7 +835,7 @@
      "published": "2026-12-12",
      "published_at": "2026-12-12T18:08:12Z",
      "seconds": 47,
-     "views": 1526
+     "views": 1527
     },
     {
      "title": "The Cat Who Steals One Sock",
@@ -835,7 +843,7 @@
      "published": "2026-12-15",
      "published_at": "2026-12-15T20:29:11Z",
      "seconds": 45,
-     "views": 1406
+     "views": 1405
     },
     {
      "title": "The Goose Who Dresses for Tomorrow",
@@ -843,7 +851,7 @@
      "published": "2026-12-15",
      "published_at": "2026-12-15T21:00:03Z",
      "seconds": 52,
-     "views": 1290
+     "views": 1289
     },
     {
      "title": "The Owl Who Counts the Lights",
@@ -867,7 +875,7 @@
      "published": "2026-12-17",
      "published_at": "2026-12-17T20:53:20Z",
      "seconds": 45,
-     "views": 1221
+     "views": 1218
     },
     {
      "title": "The Reindeer Who Is Never Chosen",
@@ -884,34 +892,42 @@
      "published_at": "2026-12-13T11:00:27Z",
      "seconds": 51,
      "views": 1205
+    },
+    {
+     "title": "The Baker Who Bakes One Loaf Too Many",
+     "video_id": "gzZcjOqtR4Q",
+     "published": "2026-12-18",
+     "published_at": "2026-12-18T21:28:17Z",
+     "seconds": 45,
+     "views": 176
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-18T19:00:09Z",
+     "at": "2026-12-18T21:48:29Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 48,
-     "channel_views": 23225,
-     "videos": 12
+     "channel_views": 25669,
+     "videos": 13
     }
    ]
   },
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-18T19:00:09Z",
+     "at": "2026-12-18T21:48:29Z",
      "followers": 3,
-     "posts": 12,
-     "reels": 12
+     "posts": 13,
+     "reels": 13
     }
    ]
   },
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-18T19:00:09Z",
+     "at": "2026-12-18T21:48:29Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -920,23 +936,23 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-18T15:50:03Z",
+  "savedAt": "2026-12-18T19:00:09Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 25671,
+    "views": 25667,
     "followers": 48,
     "videos": 12
    },
    {
     "channel": "Instagram",
-    "views": 21996,
+    "views": 21999,
     "followers": 3,
     "videos": 12
    },
    {
     "channel": "TikTok",
-    "views": 1729,
+    "views": 1730,
     "followers": 3,
     "videos": 8
    }
@@ -2318,6 +2334,74 @@
      "20261212210310": 150,
      "20261212200817": 168,
      "20261212190424": 417,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-18T19:00:09Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 25667,
+     "followers": 48,
+     "videos": 12
+    },
+    {
+     "channel": "Instagram",
+     "views": 21999,
+     "followers": 3,
+     "videos": 12
+    },
+    {
+     "channel": "TikTok",
+     "views": 1730,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-18T19:00:09Z",
+    "ig": "2026-12-18T19:00:09Z",
+    "tt": "2026-12-18T19:00:09Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7238,
+     "K4nqz-U5VQg": 4338,
+     "_ZJHIjQ8vY0": 2214,
+     "6Fj0-BBtpgk": 1546,
+     "BZzQADwswmM": 1526,
+     "yBfHiD6PVp0": 1406,
+     "hMf_eFrA9NE": 1290,
+     "Z6bT6quzcO0": 1248,
+     "3ZYqXNxzD78": 1225,
+     "xIIByurhVXY": 1221,
+     "WwmJ4-_yO-I": 1210,
+     "_BBaa0mvtk4": 1205
+    },
+    "ig": {
+     "20261217225227": 182,
+     "20261217215138": 295,
+     "20261216210732": 1596,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2128,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 125,
+     "20261213150514": 146,
+     "20261213133139": 139,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 418,
      "20261212160814": 436,
      "20261211210013": 148
     }

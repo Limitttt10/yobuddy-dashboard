@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-18T15:50:03Z",
+ "savedAt": "2026-12-18T19:00:09Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -251,9 +251,9 @@
      [
       "20261217215138",
       "Too slow. Too small. Never chosen. 🦌 Why do you think he keeps the lantern?",
-      292,
-      61.2,
-      13.015,
+      295,
+      61.5,
+      13.212,
       10
      ],
      [
@@ -402,7 +402,7 @@
       "20261212190424",
       "every class photo in my town has one extra kid 📸 look at the window at the end",
       "46",
-      "417",
+      "418",
       "19",
       "1",
       "0"
@@ -867,7 +867,7 @@
      "published": "2026-12-17",
      "published_at": "2026-12-17T20:53:20Z",
      "seconds": 45,
-     "views": 1218
+     "views": 1221
     },
     {
      "title": "The Reindeer Who Is Never Chosen",
@@ -875,7 +875,7 @@
      "published": "2026-12-17",
      "published_at": "2026-12-17T20:52:17Z",
      "seconds": 45,
-     "views": 1217
+     "views": 1210
     },
     {
      "title": "In My Town, the Lost and Found Knows What You'll Lose Next",
@@ -890,10 +890,10 @@
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-18T15:50:03Z",
+     "at": "2026-12-18T19:00:09Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 48,
-     "channel_views": 25669,
+     "channel_views": 23225,
      "videos": 12
     }
    ]
@@ -901,7 +901,7 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-18T15:50:03Z",
+     "at": "2026-12-18T19:00:09Z",
      "followers": 3,
      "posts": 12,
      "reels": 12
@@ -911,7 +911,7 @@
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-18T15:50:03Z",
+     "at": "2026-12-18T19:00:09Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -920,11 +920,11 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-18T13:08:30Z",
+  "savedAt": "2026-12-18T15:50:03Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 25664,
+    "views": 25671,
     "followers": 48,
     "videos": 12
    },
@@ -2227,6 +2227,74 @@
      "3ZYqXNxzD78": 1225,
      "xIIByurhVXY": 1216,
      "WwmJ4-_yO-I": 1213,
+     "_BBaa0mvtk4": 1205
+    },
+    "ig": {
+     "20261217225227": 182,
+     "20261217215138": 292,
+     "20261216210732": 1596,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2128,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 125,
+     "20261213150514": 146,
+     "20261213133139": 139,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 417,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-18T15:50:03Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 25671,
+     "followers": 48,
+     "videos": 12
+    },
+    {
+     "channel": "Instagram",
+     "views": 21996,
+     "followers": 3,
+     "videos": 12
+    },
+    {
+     "channel": "TikTok",
+     "views": 1729,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-18T15:50:03Z",
+    "ig": "2026-12-18T15:50:03Z",
+    "tt": "2026-12-18T15:50:03Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7238,
+     "K4nqz-U5VQg": 4338,
+     "_ZJHIjQ8vY0": 2214,
+     "6Fj0-BBtpgk": 1546,
+     "BZzQADwswmM": 1526,
+     "yBfHiD6PVp0": 1406,
+     "hMf_eFrA9NE": 1290,
+     "Z6bT6quzcO0": 1248,
+     "3ZYqXNxzD78": 1225,
+     "xIIByurhVXY": 1218,
+     "WwmJ4-_yO-I": 1217,
      "_BBaa0mvtk4": 1205
     },
     "ig": {

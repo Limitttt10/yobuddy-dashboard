@@ -38,15 +38,22 @@ jobs:
             adb shell am start -W -n com.yobuddy.dashboard/.MainActivity
             sleep 30
             adb exec-out screencap -p > "$RUNNER_TEMP/shots/1-opened.png"
+            echo "=== What the screen shows: 1-opened ==="
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null; adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -40
             adb shell input swipe 540 1600 540 500 300
             sleep 3
             adb exec-out screencap -p > "$RUNNER_TEMP/shots/2-scrolled.png"
+            echo "=== What the screen shows: 2-scrolled ==="
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null; adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -40
             adb shell svc wifi disable; adb shell svc data disable; sleep 3
             adb shell am force-stop com.yobuddy.dashboard
             adb shell am start -W -n com.yobuddy.dashboard/.MainActivity
             sleep 15
             adb exec-out screencap -p > "$RUNNER_TEMP/shots/3-offline.png"
+            echo "=== What the screen shows: 3-offline ==="
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null; adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -40
             adb logcat -d -s AndroidRuntime:E chromium:E > "$RUNNER_TEMP/shots/errors.txt" || true
+            cat "$RUNNER_TEMP/shots/errors.txt"
             ! grep -q "FATAL EXCEPTION" "$RUNNER_TEMP/shots/errors.txt"
 
       - uses: actions/upload-artifact@v4

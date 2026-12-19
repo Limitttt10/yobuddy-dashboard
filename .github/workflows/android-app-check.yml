@@ -1,0 +1,56 @@
+name: Check the YoBuddy Android app
+
+# Installs the newest YoBuddy.apk from the Releases page on an Android phone emulator,
+# opens it, and saves screenshots so you can see what the app shows. Run it by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Let the emulator use the processor's speed-up
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Get the newest app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern YoBuddy.apk --dir "$RUNNER_TEMP"
+
+      - name: Open the app on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            mkdir -p "$RUNNER_TEMP/shots"
+            adb install -r "$RUNNER_TEMP/YoBuddy.apk"
+            adb logcat -c
+            adb shell am start -W -n com.yobuddy.dashboard/.MainActivity
+            sleep 30
+            adb exec-out screencap -p > "$RUNNER_TEMP/shots/1-opened.png"
+            adb shell input swipe 540 1600 540 500 300
+            sleep 3
+            adb exec-out screencap -p > "$RUNNER_TEMP/shots/2-scrolled.png"
+            adb shell svc wifi disable; adb shell svc data disable; sleep 3
+            adb shell am force-stop com.yobuddy.dashboard
+            adb shell am start -W -n com.yobuddy.dashboard/.MainActivity
+            sleep 15
+            adb exec-out screencap -p > "$RUNNER_TEMP/shots/3-offline.png"
+            adb logcat -d -s AndroidRuntime:E chromium:E > "$RUNNER_TEMP/shots/errors.txt" || true
+            ! grep -q "FATAL EXCEPTION" "$RUNNER_TEMP/shots/errors.txt"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-screenshots
+          path: ${{ runner.temp }}/shots

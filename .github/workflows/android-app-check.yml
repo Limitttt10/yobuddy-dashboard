@@ -59,6 +59,7 @@ jobs:
             adb shell uiautomator dump /sdcard/ui.xml >/dev/null; adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -40
             adb logcat -d -s AndroidRuntime:E chromium:E > "$RUNNER_TEMP/shots/errors.txt" || true
             cat "$RUNNER_TEMP/shots/errors.txt"
+            adb logcat -d | grep -E "YoBuddy|yobuddy|AndroidRuntime|ActivityTaskManager|ActivityManager: (Process|Killing)" | tail -60
             ! grep -q "FATAL EXCEPTION" "$RUNNER_TEMP/shots/errors.txt"
 
       - uses: actions/upload-artifact@v4

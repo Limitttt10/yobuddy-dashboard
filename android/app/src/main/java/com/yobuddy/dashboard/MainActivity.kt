@@ -9,6 +9,7 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
+import android.util.Log
 import android.view.View
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -54,6 +55,7 @@ class MainActivity : AppCompatActivity() {
     private var firstPageShown = false
     private var showingBuiltIn = false
     private var triedPhoneCopy = false
+    private var retriedLive = false
     private var lastLoaded = 0L
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -163,6 +165,8 @@ class MainActivity : AppCompatActivity() {
     private fun loadLive() {
         showingBuiltIn = false
         triedPhoneCopy = false
+        retriedLive = false
+        Log.i("YoBuddy", "Opening the live dashboard, online=${isOnline()}")
         if (isOnline()) {
             web.settings.cacheMode = WebSettings.LOAD_DEFAULT
             showBanner(null)
@@ -177,7 +181,11 @@ class MainActivity : AppCompatActivity() {
 
     /** The live page didn't load: try the copy kept on the phone, then the one built in. */
     private fun loadFallback() {
-        if (!triedPhoneCopy) {
+        if (!triedPhoneCopy && !retriedLive && isOnline()) {
+            // The network can be slow to wake up; try the live page once more first.
+            retriedLive = true
+            web.postDelayed({ web.loadUrl(SITE) }, 1500)
+        } else if (!triedPhoneCopy) {
             triedPhoneCopy = true
             web.settings.cacheMode = WebSettings.LOAD_CACHE_ONLY
             showBanner(getString(R.string.offline_saved))
@@ -200,6 +208,7 @@ class MainActivity : AppCompatActivity() {
             loadLive()
         } else if (isOnline()) {
             triedPhoneCopy = false
+            retriedLive = false
             web.settings.cacheMode = WebSettings.LOAD_DEFAULT
             showBanner(null)
             web.reload()
@@ -241,6 +250,7 @@ class MainActivity : AppCompatActivity() {
 
         override fun onPageFinished(view: WebView, url: String?) {
             super.onPageFinished(view, url)
+            Log.i("YoBuddy", "Showing $url")
             firstPageShown = true
             swipe.isRefreshing = false
             lastLoaded = SystemClock.elapsedRealtime()
@@ -251,6 +261,7 @@ class MainActivity : AppCompatActivity() {
             request: WebResourceRequest,
             error: WebResourceError
         ) {
+            Log.w("YoBuddy", "Could not load ${request.url}: ${error.errorCode} ${error.description}")
             if (request.isForMainFrame && !showingBuiltIn) loadFallback()
         }
 
@@ -268,6 +279,7 @@ class MainActivity : AppCompatActivity() {
             view: WebView,
             detail: android.webkit.RenderProcessGoneDetail
         ): Boolean {
+            Log.w("YoBuddy", "The page stopped working, crashed=${detail.didCrash()}")
             recreate()
             return true
         }

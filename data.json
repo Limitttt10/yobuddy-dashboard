@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-19T15:44:52Z",
+ "savedAt": "2026-12-19T17:39:15Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -245,7 +245,7 @@
       "One loaf too many, every night. 🍞 Who do you think takes it?",
       1725,
       71.6,
-      24.796,
+      24.794,
       30
      ],
      [
@@ -803,7 +803,8 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T14:05:36Z",
      "seconds": 59,
-     "views": 7240
+     "views": 7240,
+     "thumb": "https://i.ytimg.com/vi/z7tzDEHo9rU/hqdefault.jpg"
     },
     {
      "title": "This Bread Only Rises If You Tell the Truth",
@@ -811,7 +812,8 @@
      "published": "2026-12-12",
      "published_at": "2026-12-12T19:09:09Z",
      "seconds": 45,
-     "views": 4339
+     "views": 4339,
+     "thumb": "https://i.ytimg.com/vi/K4nqz-U5VQg/hqdefault.jpg"
     },
     {
      "title": "In This Town, Everyone Has a Star ⭐",
@@ -819,7 +821,8 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T21:50:15Z",
      "seconds": 53,
-     "views": 2214
+     "views": 2214,
+     "thumb": "https://i.ytimg.com/vi/_ZJHIjQ8vY0/hqdefault.jpg"
     },
     {
      "title": "In this town, the cistern wall sings. If it sings your name, answer fast",
@@ -827,7 +830,8 @@
      "published": "2026-12-11",
      "published_at": "2026-12-11T19:16:56Z",
      "seconds": 41,
-     "views": 1546
+     "views": 1546,
+     "thumb": "https://i.ytimg.com/vi/6Fj0-BBtpgk/hqdefault.jpg"
     },
     {
      "title": "Every Class Photo in My Town Has One Extra Kid",
@@ -835,7 +839,8 @@
      "published": "2026-12-12",
      "published_at": "2026-12-12T18:08:12Z",
      "seconds": 47,
-     "views": 1528
+     "views": 1528,
+     "thumb": "https://i.ytimg.com/vi/BZzQADwswmM/hqdefault.jpg"
     },
     {
      "title": "The Baker Who Bakes One Loaf Too Many",
@@ -843,7 +848,8 @@
      "published": "2026-12-18",
      "published_at": "2026-12-18T21:28:17Z",
      "seconds": 45,
-     "views": 1463
+     "views": 1487,
+     "thumb": "https://i.ytimg.com/vi/gzZcjOqtR4Q/hqdefault.jpg"
     },
     {
      "title": "The Cat Who Steals One Sock",
@@ -851,7 +857,8 @@
      "published": "2026-12-15",
      "published_at": "2026-12-15T20:29:11Z",
      "seconds": 45,
-     "views": 1405
+     "views": 1405,
+     "thumb": "https://i.ytimg.com/vi/yBfHiD6PVp0/hqdefault.jpg"
     },
     {
      "title": "The Goose Who Dresses for Tomorrow",
@@ -859,7 +866,8 @@
      "published": "2026-12-15",
      "published_at": "2026-12-15T21:00:03Z",
      "seconds": 52,
-     "views": 1289
+     "views": 1289,
+     "thumb": "https://i.ytimg.com/vi/hMf_eFrA9NE/hqdefault.jpg"
     },
     {
      "title": "The Owl Who Counts the Lights",
@@ -867,7 +875,8 @@
      "published": "2026-12-16",
      "published_at": "2026-12-16T20:07:37Z",
      "seconds": 45,
-     "views": 1250
+     "views": 1250,
+     "thumb": "https://i.ytimg.com/vi/Z6bT6quzcO0/hqdefault.jpg"
     },
     {
      "title": "The Goose Who Dresses for Yesterday (Part 2)",
@@ -875,7 +884,8 @@
      "published": "2026-12-17",
      "published_at": "2026-12-17T20:53:20Z",
      "seconds": 45,
-     "views": 1230
+     "views": 1230,
+     "thumb": "https://i.ytimg.com/vi/xIIByurhVXY/hqdefault.jpg"
     },
     {
      "title": "Our Lighthouse Counts People. Last Friday It Counted One Too Many",
@@ -883,7 +893,8 @@
      "published": "2026-12-12",
      "published_at": "2026-12-12T15:08:52Z",
      "seconds": 61,
-     "views": 1225
+     "views": 1225,
+     "thumb": "https://i.ytimg.com/vi/3ZYqXNxzD78/hqdefault.jpg"
     },
     {
      "title": "The Reindeer Who Is Never Chosen",
@@ -891,7 +902,8 @@
      "published": "2026-12-17",
      "published_at": "2026-12-17T20:52:17Z",
      "seconds": 45,
-     "views": 1213
+     "views": 1213,
+     "thumb": "https://i.ytimg.com/vi/WwmJ4-_yO-I/hqdefault.jpg"
     },
     {
      "title": "In My Town, the Lost and Found Knows What You'll Lose Next",
@@ -899,17 +911,18 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T11:00:27Z",
      "seconds": 51,
-     "views": 1205
+     "views": 1205,
+     "thumb": "https://i.ytimg.com/vi/_BBaa0mvtk4/hqdefault.jpg"
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-19T15:44:52Z",
+     "at": "2026-12-19T17:39:15Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 48,
-     "channel_views": 27106,
+     "channel_views": 25669,
      "videos": 13
     }
    ]
@@ -917,7 +930,7 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-19T15:44:52Z",
+     "at": "2026-12-19T17:39:15Z",
      "followers": 3,
      "posts": 13,
      "reels": 13
@@ -927,26 +940,164 @@
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-19T15:44:52Z",
+     "at": "2026-12-19T17:39:15Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
     }
    ]
+  },
+  "yt_profile": {
+   "rows": [
+    {
+     "name": "YoBuddy",
+     "handle": "@catonoff1",
+     "avatar": "https://yt3.ggpht.com/lUZZnk-c3rw8IfiNY-8FNh1xWn9AGXkBGcgpgyB6YXuuMMVltkl2cu4y32rhra1iLTt3zp5aQwk=s800-c-k-c0x00ffffff-no-rj"
+    }
+   ]
+  },
+  "ig_thumbs": {
+   "rows": [
+    {
+     "key": "20261218222825",
+     "file": "thumbs/ig-20261218222825.jpg",
+     "url": "https://www.instagram.com/reel/DhGt8_fhCYL/"
+    },
+    {
+     "key": "20261217225227",
+     "file": "thumbs/ig-20261217225227.jpg",
+     "url": "https://www.instagram.com/reel/DhEL8tVhlaC/"
+    },
+    {
+     "key": "20261217215138",
+     "file": "thumbs/ig-20261217215138.jpg",
+     "url": "https://www.instagram.com/reel/DhEE_KLtkNJ/"
+    },
+    {
+     "key": "20261216210732",
+     "file": "thumbs/ig-20261216210732.jpg",
+     "url": "https://www.instagram.com/reel/DhBbIt3hOgI/"
+    },
+    {
+     "key": "20261215211104",
+     "file": "thumbs/ig-20261215211104.jpg",
+     "url": "https://www.instagram.com/reel/Dg-2sP2hEtB/"
+    },
+    {
+     "key": "20261213225053",
+     "file": "thumbs/ig-20261213225053.jpg",
+     "url": "https://www.instagram.com/reel/Dg54dgGuiSQ/"
+    },
+    {
+     "key": "20261213150821",
+     "file": "thumbs/ig-20261213150821.jpg",
+     "url": "https://www.instagram.com/reel/Dg5DVusQ-eU/"
+    },
+    {
+     "key": "20261213133251",
+     "file": "thumbs/ig-20261213133251.jpg",
+     "url": "https://www.instagram.com/reel/Dg44sAaoEzv/"
+    },
+    {
+     "key": "20261212210622",
+     "file": "thumbs/ig-20261212210622.jpg",
+     "url": "https://www.instagram.com/reel/Dg3Hk0ryR1e/"
+    },
+    {
+     "key": "20261212200954",
+     "file": "thumbs/ig-20261212200954.jpg",
+     "url": "https://www.instagram.com/reel/Dg3BPP7zu0H/"
+    },
+    {
+     "key": "20261212191051",
+     "file": "thumbs/ig-20261212191051.jpg",
+     "url": "https://www.instagram.com/reel/Dg26T7nKstt/"
+    },
+    {
+     "key": "20261212161037",
+     "file": "thumbs/ig-20261212161037.jpg",
+     "url": "https://www.instagram.com/reel/Dg2lwvchHfC/"
+    },
+    {
+     "key": "20261211220654",
+     "file": "thumbs/ig-20261211220654.jpg",
+     "url": "https://www.instagram.com/reel/Dg0oqzsNdVj/"
+    }
+   ]
+  },
+  "ig_profile": {
+   "rows": [
+    {
+     "name": "yobuddy104",
+     "avatar": "thumbs/ig-avatar.jpg"
+    }
+   ]
+  },
+  "tt_thumbs": {
+   "rows": [
+    {
+     "key": "20261213224916",
+     "file": "thumbs/tt-20261213224916.jpg",
+     "url": "https://www.tiktok.com/@yobuddy41/video/7718909040658599169?utm_campaign=tt4d_open_api&utm_source=sbawor2wmdjudkftk5"
+    },
+    {
+     "key": "20261213150514",
+     "file": "thumbs/tt-20261213150514.jpg",
+     "url": "https://www.tiktok.com/@yobuddy41/video/7718789452889361684?utm_campaign=tt4d_open_api&utm_source=sbawor2wmdjudkftk5"
+    },
+    {
+     "key": "20261213133139",
+     "file": "thumbs/tt-20261213133139.jpg",
+     "url": "https://www.tiktok.com/@yobuddy41/video/7718765328339078407?utm_campaign=tt4d_open_api&utm_source=sbawor2wmdjudkftk5"
+    },
+    {
+     "key": "20261212210310",
+     "file": "thumbs/tt-20261212210310.jpg",
+     "url": "https://www.tiktok.com/@yobuddy41/video/7718510591345822983?utm_campaign=tt4d_open_api&utm_source=sbawor2wmdjudkftk5"
+    },
+    {
+     "key": "20261212200817",
+     "file": "thumbs/tt-20261212200817.jpg",
+     "url": "https://www.tiktok.com/@yobuddy41/video/7718496412454980882?utm_campaign=tt4d_open_api&utm_source=sbawor2wmdjudkftk5"
+    },
+    {
+     "key": "20261212190424",
+     "file": "thumbs/tt-20261212190424.jpg",
+     "url": "https://www.tiktok.com/@yobuddy41/video/7718479998235118855?utm_campaign=tt4d_open_api&utm_source=sbawor2wmdjudkftk5"
+    },
+    {
+     "key": "20261212160814",
+     "file": "thumbs/tt-20261212160814.jpg",
+     "url": "https://www.tiktok.com/@yobuddy41/video/7718434581791247623?utm_campaign=tt4d_open_api&utm_source=sbawor2wmdjudkftk5"
+    },
+    {
+     "key": "20261211210013",
+     "file": "thumbs/tt-20261211210013.jpg",
+     "url": "https://www.tiktok.com/@yobuddy41/video/7718138683177585972?utm_campaign=tt4d_open_api&utm_source=sbawor2wmdjudkftk5"
+    }
+   ]
+  },
+  "tt_profile": {
+   "rows": [
+    {
+     "name": "YoBuddy",
+     "avatar": "thumbs/tt-avatar.jpg"
+    }
+   ]
   }
  },
  "previous": {
-  "savedAt": "2026-12-19T12:59:04Z",
+  "savedAt": "2026-12-19T15:44:52Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 27121,
+    "views": 27147,
     "followers": 48,
     "videos": 13
    },
    {
     "channel": "Instagram",
-    "views": 23724,
+    "views": 23728,
     "followers": 3,
     "videos": 13
    },
@@ -2802,6 +2953,76 @@
     },
     "ig": {
      "20261218222825": 1721,
+     "20261217225227": 182,
+     "20261217215138": 298,
+     "20261216210732": 1597,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2128,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 125,
+     "20261213150514": 146,
+     "20261213133139": 139,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 418,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-19T15:44:52Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 27147,
+     "followers": 48,
+     "videos": 13
+    },
+    {
+     "channel": "Instagram",
+     "views": 23728,
+     "followers": 3,
+     "videos": 13
+    },
+    {
+     "channel": "TikTok",
+     "views": 1730,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-19T15:44:52Z",
+    "ig": "2026-12-19T15:44:52Z",
+    "tt": "2026-12-19T15:44:52Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7240,
+     "K4nqz-U5VQg": 4339,
+     "_ZJHIjQ8vY0": 2214,
+     "6Fj0-BBtpgk": 1546,
+     "BZzQADwswmM": 1528,
+     "gzZcjOqtR4Q": 1463,
+     "yBfHiD6PVp0": 1405,
+     "hMf_eFrA9NE": 1289,
+     "Z6bT6quzcO0": 1250,
+     "xIIByurhVXY": 1230,
+     "3ZYqXNxzD78": 1225,
+     "WwmJ4-_yO-I": 1213,
+     "_BBaa0mvtk4": 1205
+    },
+    "ig": {
+     "20261218222825": 1725,
      "20261217225227": 182,
      "20261217215138": 298,
      "20261216210732": 1597,

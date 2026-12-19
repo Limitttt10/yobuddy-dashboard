@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-19T17:39:15Z",
+ "savedAt": "2026-12-19T18:53:55Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -243,9 +243,9 @@
      [
       "20261218222825",
       "One loaf too many, every night. 🍞 Who do you think takes it?",
-      1725,
+      1726,
       71.6,
-      24.794,
+      24.777,
       30
      ],
      [
@@ -848,7 +848,7 @@
      "published": "2026-12-18",
      "published_at": "2026-12-18T21:28:17Z",
      "seconds": 45,
-     "views": 1487,
+     "views": 1491,
      "thumb": "https://i.ytimg.com/vi/gzZcjOqtR4Q/hqdefault.jpg"
     },
     {
@@ -919,10 +919,10 @@
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-19T17:39:15Z",
+     "at": "2026-12-19T18:53:55Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 48,
-     "channel_views": 25669,
+     "channel_views": 27106,
      "videos": 13
     }
    ]
@@ -930,7 +930,7 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-19T17:39:15Z",
+     "at": "2026-12-19T18:53:55Z",
      "followers": 3,
      "posts": 13,
      "reels": 13
@@ -940,7 +940,7 @@
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-19T17:39:15Z",
+     "at": "2026-12-19T18:53:55Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -1087,11 +1087,11 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-19T15:44:52Z",
+  "savedAt": "2026-12-19T17:39:15Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 27147,
+    "views": 27171,
     "followers": 48,
     "videos": 13
    },
@@ -3013,6 +3013,76 @@
      "6Fj0-BBtpgk": 1546,
      "BZzQADwswmM": 1528,
      "gzZcjOqtR4Q": 1463,
+     "yBfHiD6PVp0": 1405,
+     "hMf_eFrA9NE": 1289,
+     "Z6bT6quzcO0": 1250,
+     "xIIByurhVXY": 1230,
+     "3ZYqXNxzD78": 1225,
+     "WwmJ4-_yO-I": 1213,
+     "_BBaa0mvtk4": 1205
+    },
+    "ig": {
+     "20261218222825": 1725,
+     "20261217225227": 182,
+     "20261217215138": 298,
+     "20261216210732": 1597,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2128,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 125,
+     "20261213150514": 146,
+     "20261213133139": 139,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 418,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-19T17:39:15Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 27171,
+     "followers": 48,
+     "videos": 13
+    },
+    {
+     "channel": "Instagram",
+     "views": 23728,
+     "followers": 3,
+     "videos": 13
+    },
+    {
+     "channel": "TikTok",
+     "views": 1730,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-19T17:39:15Z",
+    "ig": "2026-12-19T17:39:15Z",
+    "tt": "2026-12-19T17:39:15Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7240,
+     "K4nqz-U5VQg": 4339,
+     "_ZJHIjQ8vY0": 2214,
+     "6Fj0-BBtpgk": 1546,
+     "BZzQADwswmM": 1528,
+     "gzZcjOqtR4Q": 1487,
      "yBfHiD6PVp0": 1405,
      "hMf_eFrA9NE": 1289,
      "Z6bT6quzcO0": 1250,

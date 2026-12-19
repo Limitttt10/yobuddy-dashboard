@@ -1,0 +1,78 @@
+/* Apple-style look: grey grouped background, white rounded cards with no borders, system font,
+   big bold titles, frosted top bar and soft shadows. Loaded last, so it sits on top of the rest. */
+:root {
+  --font-anthropic-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  --font-anthropic-serif: var(--font-anthropic-sans);
+  --color-bg: #f2f2f7; --color-panel: #ffffff; --color-fg: #1c1c1e; --color-fg-muted: #8e8e93;
+  --color-border-line: rgba(60, 60, 67, .13); --cds-border: rgba(60, 60, 67, .13);
+  --cds-chart-axis: #c7c7cc; --cds-chart-grid: #e5e5ea; --cds-text-secondary: #8e8e93;
+  --cds-surface-popover: rgba(255, 255, 255, .92); --cds-shadow-popover: 0 10px 30px rgba(0, 0, 0, .12);
+  --cds-radius: 20px; --yb-accent: #007aff; --yb-fill: rgba(118, 118, 128, .12);
+  --yb-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 6px 20px rgba(0, 0, 0, .05);
+  --color-ok: #34c759; --color-bad: #ff3b30; --color-warn: #ff9500;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #000000; --color-panel: #1c1c1e; --color-fg: #ffffff; --color-fg-muted: #8e8e93;
+    --color-border-line: rgba(84, 84, 88, .45); --cds-border: rgba(84, 84, 88, .45);
+    --cds-chart-axis: #48484a; --cds-chart-grid: #2c2c2e; --cds-text-secondary: #8e8e93;
+    --cds-surface-popover: rgba(44, 44, 46, .94); --yb-accent: #0a84ff; --yb-fill: rgba(118, 118, 128, .24);
+    --yb-shadow: none; --color-ok: #30d158; --color-bad: #ff453a; --color-warn: #ff9f0a;
+  }
+}
+body { -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
+.yb { gap: 28px; }
+
+/* Top bar: frosted glass with a thin line under it */
+.yb-bar { background: color-mix(in srgb, var(--color-bg) 72%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid var(--color-border-line); }
+.yb-burger { border: 0; background: transparent; width: 40px; padding: 0 8px; }
+.yb-burger span { background: var(--yb-accent); height: 2.5px; }
+.yb-bar-title { font-size: 17px; font-weight: 600; }
+.yb-bar-page { color: var(--yb-accent); font-size: 15px; }
+
+/* Header: large title */
+.yb-name { font-size: 34px; font-weight: 700; letter-spacing: -.025em; }
+.yb-avatar { box-shadow: var(--yb-shadow); }
+.yb-lede { font-size: 17px; color: var(--color-fg-muted); }
+.yb-lede b { color: var(--color-fg); }
+.yb-updated { font-size: 13px; }
+
+/* Cards: white, rounded, no borders, soft shadow */
+.yb-ch, .yb-panel, .yb-tile { border: 0; border-radius: 20px; background: var(--color-panel); box-shadow: var(--yb-shadow); }
+.yb-ch::before, .yb-tile::before { display: none; }
+.yb-ch, .yb-tile { padding-top: var(--cds-pad-lg); }
+.yb-ch-name { font-size: 15px; font-weight: 600; }
+.yb-big, .yb-tile-big { font-family: var(--font-anthropic-sans); font-weight: 700; letter-spacing: -.03em; font-size: 40px; }
+.yb-facts { border-top: .5px solid var(--color-border-line); }
+.yb-facts dd { font-weight: 600; font-size: 17px; }
+.yb-h2 { font-family: var(--font-anthropic-sans); font-weight: 700; font-size: 22px; letter-spacing: -.02em; }
+.yb-sub { font-size: 13px; }
+.yb-pick { border: 0; background: var(--yb-fill); color: var(--color-fg); }
+.yb-pick[aria-pressed="true"] { background: var(--yb-accent); color: #fff; }
+
+/* Your videos: the grid sits on the grey background, each video is its own white card */
+#videos.yb-panel { background: transparent; box-shadow: none; padding: 0; }
+.yb-vgrid { gap: 14px; }
+.yb-vcard { background: var(--color-panel); border-radius: 20px; padding: 8px 8px 10px; box-shadow: var(--yb-shadow); }
+.yb-vthumb { border: 0; border-radius: 14px; }
+.yb-vtitle { font-size: 15px; font-weight: 600; padding: 0 4px; }
+.yb-vdate { font-size: 13px; padding: 0 4px; }
+.yb-vnums li { background: var(--yb-fill); border-radius: 10px; }
+.yb-vtotal { background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+a.yb-vcard { transition: transform .2s ease; }
+a.yb-vcard:active { transform: scale(.97); }
+a.yb-vcard:hover .yb-vthumb img { transform: none; }
+
+/* Menu: rounded rows with an iOS-blue choice */
+.yb-menu { gap: 0; border-right: 0; background: var(--color-bg); box-shadow: 0 0 40px rgba(0, 0, 0, .18); }
+.yb-menu-name { font-size: 28px; letter-spacing: -.02em; }
+.yb-menu-x { background: var(--yb-fill); width: 32px; height: 32px; border-radius: 50%; font-size: 20px; color: var(--color-fg-muted); }
+.yb-menu a, .yb-menu button[data-go] { background: var(--color-panel); border-radius: 0; font-size: 17px; }
+.yb-menu a + a, .yb-menu a + hr + button { box-shadow: inset 0 .5px 0 var(--color-border-line); }
+.yb-menu a:first-of-type { border-radius: 14px 14px 0 0; }
+.yb-menu a:last-of-type { border-radius: 0 0 14px 14px; }
+.yb-menu button[data-go] { border-radius: 14px; }
+.yb-menu hr { border: 0; margin: 10px 0; }
+.yb-menu svg { color: var(--yb-accent); }
+.yb-menu a[aria-current="page"] { background: var(--color-panel); color: var(--yb-accent); font-weight: 600; }
+.yb-burger:focus-visible, .yb-menu a:focus-visible, .yb-menu button:focus-visible, a.yb-vcard:focus-visible { outline-color: var(--yb-accent); }

@@ -53,6 +53,7 @@ class MainActivity : AppCompatActivity() {
     private val started = SystemClock.elapsedRealtime()
     private var firstPageShown = false
     private var showingBuiltIn = false
+    private var triedPhoneCopy = false
     private var lastLoaded = 0L
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -161,15 +162,29 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadLive() {
         showingBuiltIn = false
+        triedPhoneCopy = false
         if (isOnline()) {
             web.settings.cacheMode = WebSettings.LOAD_DEFAULT
             showBanner(null)
         } else {
             // Offline: use the copy the phone kept from the last visit.
-            web.settings.cacheMode = WebSettings.LOAD_CACHE_ELSE_NETWORK
+            triedPhoneCopy = true
+            web.settings.cacheMode = WebSettings.LOAD_CACHE_ONLY
             showBanner(getString(R.string.offline_saved))
         }
         web.loadUrl(SITE)
+    }
+
+    /** The live page didn't load: try the copy kept on the phone, then the one built in. */
+    private fun loadFallback() {
+        if (!triedPhoneCopy) {
+            triedPhoneCopy = true
+            web.settings.cacheMode = WebSettings.LOAD_CACHE_ONLY
+            showBanner(getString(R.string.offline_saved))
+            web.loadUrl(SITE)
+        } else {
+            loadBuiltIn()
+        }
     }
 
     private fun loadBuiltIn() {
@@ -184,6 +199,7 @@ class MainActivity : AppCompatActivity() {
         if (showingBuiltIn || url == null || !isOurPage(Uri.parse(url))) {
             loadLive()
         } else if (isOnline()) {
+            triedPhoneCopy = false
             web.settings.cacheMode = WebSettings.LOAD_DEFAULT
             showBanner(null)
             web.reload()
@@ -235,7 +251,7 @@ class MainActivity : AppCompatActivity() {
             request: WebResourceRequest,
             error: WebResourceError
         ) {
-            if (request.isForMainFrame && !showingBuiltIn) loadBuiltIn()
+            if (request.isForMainFrame && !showingBuiltIn) loadFallback()
         }
 
         override fun onReceivedHttpError(
@@ -244,7 +260,7 @@ class MainActivity : AppCompatActivity() {
             errorResponse: WebResourceResponse
         ) {
             if (request.isForMainFrame && !showingBuiltIn && errorResponse.statusCode >= 400) {
-                loadBuiltIn()
+                loadFallback()
             }
         }
 

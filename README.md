@@ -22,3 +22,7 @@ TikTok numbers stay as Metricool last gave them, and the page shows their date.
 3. Commit `data.json`, `data-embed.js` and `index.html` and push to `main`. GitHub Pages publishes it within a minute or two.
 
 The script keeps only what the page shows from the publishing log, so no account details end up in the repository.
+
+## Android app
+
+`android/` is a small Android app (YoBuddy) that opens this dashboard on the phone, with pull down to refresh and a saved copy for when the phone is offline. The workflow "Build the YoBuddy Android app" builds `YoBuddy.apk` whenever something in `android/` changes (or from the Run workflow button) and puts it on the Releases page. The newest one is always at https://github.com/Limitttt10/yobuddy-dashboard/releases/latest/download/YoBuddy.apk. The numbers come live from the site, so a new app build is only needed when the app itself changes.

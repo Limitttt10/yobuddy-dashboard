@@ -1,0 +1,9 @@
+<resources>
+    <color name="page_bg">#FAF9F6</color>
+    <color name="banner_bg">#1F1E1C</color>
+    <color name="banner_fg">#FAF9F6</color>
+    <color name="icon_bg">#1F1E1C</color>
+    <color name="yb_red">#E5484D</color>
+    <color name="yb_purple">#8E4EC6</color>
+    <color name="yb_teal">#12A594</color>
+</resources>

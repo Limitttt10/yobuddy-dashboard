@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">YoBuddy</string>
+    <string name="offline_saved">You\'re offline. Showing the last numbers saved on this phone. Pull down to try again.</string>
+    <string name="offline_bundled">Can\'t reach the dashboard right now. Showing the numbers from when this app was built. Pull down to try again.</string>
+</resources>

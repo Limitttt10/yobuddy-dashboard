@@ -1,0 +1,15 @@
+<resources>
+    <style name="Theme.YoBuddy" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="colorPrimary">@color/yb_red</item>
+        <item name="colorAccent">@color/yb_red</item>
+    </style>
+
+    <style name="Theme.YoBuddy.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/icon_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.YoBuddy</item>
+    </style>
+</resources>

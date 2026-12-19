@@ -76,3 +76,15 @@ a.yb-vcard:hover .yb-vthumb img { transform: none; }
 .yb-menu svg { color: var(--yb-accent); }
 .yb-menu a[aria-current="page"] { background: var(--color-panel); color: var(--yb-accent); font-weight: 600; }
 .yb-burger:focus-visible, .yb-menu a:focus-visible, .yb-menu button:focus-visible, a.yb-vcard:focus-visible { outline-color: var(--yb-accent); }
+
+/* Top story card under the channel picture */
+.yb-top { display: flex; gap: 14px; align-items: center; padding: 12px; margin-top: 6px; border-radius: 20px; background: var(--color-panel); box-shadow: var(--yb-shadow); color: inherit; text-decoration: none; }
+.yb-top[hidden] { display: none; }
+a.yb-top:active { transform: scale(.98); }
+.yb-top-pic { flex: none; position: relative; width: 74px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: var(--yb-fill); }
+.yb-top-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.yb-top-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.yb-top-label { margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--yb-accent); }
+.yb-top-title { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.yb-top-views { margin: 0; font-size: 13px; color: var(--color-fg-muted); }
+.yb-top-nums { margin-top: 6px; }

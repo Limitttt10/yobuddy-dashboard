@@ -61,6 +61,32 @@
     return t && !isNaN(t) ? new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short'}).format(t) : '';
   };
 
+  // The story with the most views on all three apps, as one card under the channel picture.
+  dash.draw('topcard', (box) => {
+    const d = dash.data('videocards');
+    box.replaceChildren();
+    if (d.status !== 'ok' || !d.data.length) { box.hidden = true; return; }
+    const v = d.data.slice().sort((a, b) => (b.total || 0) - (a.total || 0))[0];
+    box.hidden = false;
+    const url = safeLink(v.url);
+    if (url) { box.href = url; box.target = '_blank'; box.rel = 'noopener'; } else box.removeAttribute('href');
+    const pic = el('div', 'yb-top-pic');
+    const src = safePic(v.thumb);
+    if (src) { const img = el('img'); img.alt = ''; img.onerror = () => img.remove(); img.src = src; pic.append(img); }
+    const text = el('div', 'yb-top-text');
+    text.append(el('p', 'yb-top-label', 'Top story'), el('p', 'yb-top-title', v.title),
+      el('p', 'yb-top-views', `${yb.num(v.total || 0)} views on YouTube, Instagram and TikTok`));
+    const nums = el('ul', 'yb-vnums yb-top-nums');
+    yb.CH.forEach((c) => {
+      const val = v[c.key];
+      const li = el('li', val == null ? 'is-none' : null);
+      li.append(logo(LOGO[c.key]), el('span', null, val == null ? '—' : short(val)));
+      nums.append(li);
+    });
+    text.append(nums);
+    box.append(pic, text);
+  });
+
   dash.draw('videogrid', (grid) => {
     const d = dash.data('videocards');
     grid.classList.toggle('dash-skeleton', d.status === 'loading');

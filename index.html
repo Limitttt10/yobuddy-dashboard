@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YoBuddy channel dashboard</title>
 <meta name="description" content="How each YoBuddy animated story is doing on YouTube, Instagram and TikTok.">
-<link rel="stylesheet" href="base.css?v=202612191745">
-<link rel="stylesheet" href="style.css?v=202612191745">
+<link rel="stylesheet" href="base.css?v=202612191746">
+<link rel="stylesheet" href="style.css?v=202612191746">
 </head>
 <body>
 <div class="yb" data-read lang="en">
@@ -88,45 +88,7 @@
     <div class="yb-vgrid dash-skeleton" data-draw="videogrid" data-source="videocards"></div>
   </section>
 
-  <section class="yb-panel" id="numbers" data-embeddable>
-    <h2 class="yb-h2">The numbers behind each story</h2>
-    <p class="yb-sub">View rate is the share of Instagram viewers who watched past the first seconds. Watch time is the average per view.</p>
-    <div class="yb-scroll">
-      <table class="yb-table" data-source="stories" data-row-key="story">
-        <thead>
-          <tr>
-            <th data-field="story" scope="col">Story</th>
-            <th data-field="youtube" scope="col" class="num">YouTube views</th>
-            <th data-field="instagram" scope="col" class="num">Instagram views</th>
-            <th data-field="ig_view_rate" scope="col" class="num">IG view rate</th>
-            <th data-field="ig_avg_watch" scope="col" class="num">IG watch time</th>
-            <th data-field="tiktok" scope="col" class="num">TikTok views</th>
-            <th data-field="tt_likes" scope="col" class="num">TikTok likes</th>
-            <th data-field="total" scope="col" class="num">Total views</th>
-          </tr>
-        </thead>
-        <tbody data-draw="storytable"></tbody>
-      </table>
-    </div>
-  </section>
 
-  <section class="yb-panel" id="log" data-embeddable>
-    <h2 class="yb-h2">Publishing log</h2>
-    <p class="yb-sub">Every video you uploaded to YouTube, Instagram and TikTok, newest first, with its views now. Read straight from each app. Times are Casablanca time.</p>
-    <div class="yb-scroll">
-      <table class="yb-table yb-log" data-source="uploads" data-row-key="id">
-        <thead>
-          <tr>
-            <th data-field="time" scope="col">When</th>
-            <th data-field="network" scope="col">Channel</th>
-            <th data-field="title" scope="col">Video</th>
-            <th data-field="views" scope="col" class="num">Views</th>
-          </tr>
-        </thead>
-        <tbody data-draw="logtable"></tbody>
-      </table>
-    </div>
-  </section>
   </div>
 
   <div class="yb-tabpanel" data-panel="graphs" role="tabpanel" hidden>
@@ -227,14 +189,14 @@
   </div>
   <p class="yb-foot">YoBuddy · YouTube, Instagram and TikTok numbers come straight from each app.</p>
 </div>
-<script src="d3.min.js?v=202612191745"></script>
-<script src="dash.js?v=202612191745"></script>
-<script src="data.js?v=202612191745"></script>
-<script src="draw.js?v=202612191745"></script>
-<script src="extras.js?v=202612191745"></script>
-<script src="cards.js?v=202612191745"></script>
-<script src="graphs.js?v=202612191745"></script>
-<script src="data-embed.js?v=202612191745"></script>
-<script src="boot.js?v=202612191745"></script>
+<script src="d3.min.js?v=202612191746"></script>
+<script src="dash.js?v=202612191746"></script>
+<script src="data.js?v=202612191746"></script>
+<script src="draw.js?v=202612191746"></script>
+<script src="extras.js?v=202612191746"></script>
+<script src="cards.js?v=202612191746"></script>
+<script src="graphs.js?v=202612191746"></script>
+<script src="data-embed.js?v=202612191746"></script>
+<script src="boot.js?v=202612191746"></script>
 </body>
 </html>

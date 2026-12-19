@@ -12,6 +12,7 @@
 // read secrets, so they can't read it. If the secret is replaced, the old cached token is
 // ignored and the new secret is used. The token is never written to the repository.
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
+const {savePic} = require('./save');
 
 const secret = (process.env.IG_TOKEN || '').trim();
 const STORE = process.env.IG_TOKEN_STORE || path.join(os.homedir(), '.yobuddy-ig', 'token.enc');
@@ -139,7 +140,7 @@ module.exports = async function updateInstagram(old, next, at) {
 
   // 3. Recent posts (up to 200), keeping the Reels.
   const media = [];
-  let p = await call(API + base + '/media', {fields: 'id,caption,media_product_type,media_type,timestamp', limit: 50, access_token: use.token});
+  let p = await call(API + base + '/media', {fields: 'id,caption,media_product_type,media_type,timestamp,thumbnail_url,permalink', limit: 50, access_token: use.token});
   media.push(...(p.data || []));
   while (p.paging && p.paging.next && media.length < 200) {
     const nextUrl = p.paging.next;
@@ -166,6 +167,21 @@ module.exports = async function updateInstagram(old, next, at) {
   // Without Reel numbers (no insights permission yet), keep the Reels table as it was and still save followers.
   if (rows.length || !insightsErr) next.sources.ig_reels = {args: {metrics: ['IGRE02', 'IGRE03', 'IGRE23', 'IGRE28', 'IGRE24', 'IGRE09']}, answer: {rows}};
   else console.log('::warning::Instagram Reel numbers were not read (' + insightsErr.message + '). Followers were still updated. The token may need the instagram_manage_insights permission.');
+  // 5. Each Reel's cover picture and the account's picture, saved into thumbs/ because Instagram's
+  // picture addresses stop working after a few days.
+  const thumbs = new Map(((old.sources.ig_thumbs && old.sources.ig_thumbs.rows) || []).map((r) => [r.key, r]));
+  for (const m of reels) {
+    const key = stamp(m.timestamp);
+    const file = await savePic(m.thumbnail_url, 'ig-' + key, true);
+    if (file) thumbs.set(key, {key, file, url: /^https:\/\/www\.instagram\.com\//.test(m.permalink || '') ? m.permalink : null});
+  }
+  next.sources.ig_thumbs = {rows: [...thumbs.values()]};
+  try {
+    const pr = await call(API + base, {fields: 'username,profile_picture_url', access_token: use.token});
+    const avatar = await savePic(pr.profile_picture_url, 'ig-avatar', false);
+    next.sources.ig_profile = {rows: [{name: pr.username || null, avatar}]};
+  } catch (e) { console.log('Instagram picture not read: ' + e.message); }
+
   next.sources.ig_api = {rows: [{at, followers: me.followers_count == null ? null : Number(me.followers_count), posts: me.media_count == null ? null : Number(me.media_count), reels: rows.length || reels.length}]};
   return `Instagram: ${rows.length} of ${reels.length} Reels read, ${me.followers_count} followers`;
 };

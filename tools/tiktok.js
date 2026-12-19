@@ -9,6 +9,7 @@
 // cache, encrypted with a key made from the TT_CLIENT_SECRET secret. Nothing secret is written
 // to the repository.
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
+const {savePic} = require('./save');
 
 const KEY = (process.env.TT_CLIENT_KEY || '').trim();
 const SECRET = (process.env.TT_CLIENT_SECRET || '').trim();
@@ -90,11 +91,11 @@ module.exports = async function updateTikTok(old, next, at) {
   const auth = {Authorization: 'Bearer ' + t.access_token};
 
   // 2. Followers, likes and video count.
-  const u = await call(API + 'user/info/?fields=open_id,display_name,follower_count,likes_count,video_count', {headers: auth});
+  const u = await call(API + 'user/info/?fields=open_id,display_name,avatar_url,follower_count,likes_count,video_count', {headers: auth});
   const me = (u.data && u.data.user) || {};
 
   // 3. Videos with views (newest first, up to 200).
-  const fields = 'id,title,video_description,create_time,duration,view_count,like_count,comment_count,share_count';
+  const fields = 'id,title,video_description,create_time,duration,cover_image_url,share_url,view_count,like_count,comment_count,share_count';
   const vids = [];
   let cursor = null, more = true;
   while (more && vids.length < 200) {
@@ -111,6 +112,17 @@ module.exports = async function updateTikTok(old, next, at) {
   const rows = vids.map((v) => [stamp(Number(v.create_time)), String(v.title || v.video_description || '').split('\n')[0].replace(/\s*#\S+/g, '').trim(),
     v.duration == null ? null : String(v.duration), String(v.view_count ?? ''), String(v.like_count ?? ''), String(v.comment_count ?? ''), String(v.share_count ?? '')]);
   next.sources.tt_videos = {args: {metrics: ['TKPO02', 'TKPO05', 'TKPO06', 'TKPO07', 'TKPO08', 'TKPO09', 'TKPO10']}, answer: {rows}};
+  // Each video's cover and the account's picture, saved into thumbs/ because TikTok's
+  // picture addresses stop working after a while.
+  const thumbs = new Map(((old.sources.tt_thumbs && old.sources.tt_thumbs.rows) || []).map((r) => [r.key, r]));
+  for (const v of vids) {
+    const key = stamp(Number(v.create_time));
+    const file = await savePic(v.cover_image_url, 'tt-' + key, true);
+    if (file) thumbs.set(key, {key, file, url: /^https:\/\/www\.tiktok\.com\//.test(v.share_url || '') ? v.share_url : null});
+  }
+  next.sources.tt_thumbs = {rows: [...thumbs.values()]};
+  const avatar = await savePic(me.avatar_url, 'tt-avatar', false);
+  next.sources.tt_profile = {rows: [{name: me.display_name || null, avatar}]};
   const num = (x) => (x == null ? null : Number(x));
   next.sources.tt_api = {rows: [{at, followers: num(me.follower_count), likes: num(me.likes_count), videos: num(me.video_count)}]};
   return `TikTok: ${rows.length} videos read, ${me.follower_count} followers${CODE ? ' (connected with a new code)' : ''}`;

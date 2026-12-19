@@ -34,7 +34,7 @@ module.exports = async function updateYouTube(old, next, at) {
   }
 
   // 2. Channel totals and its uploads list.
-  const ch = await get('channels', {part: 'statistics,contentDetails', id: channelId});
+  const ch = await get('channels', {part: 'snippet,statistics,contentDetails', id: channelId});
   const c = ch.items && ch.items[0];
   if (!c) throw new Error('YouTube found no channel with that ID.');
   const st = c.statistics;
@@ -63,6 +63,7 @@ module.exports = async function updateYouTube(old, next, at) {
         published_at: String(it.snippet.publishedAt),
         seconds: secs,
         views: it.statistics.viewCount == null ? null : Number(it.statistics.viewCount),
+        thumb: (() => { const t = it.snippet.thumbnails || {}; const b = t.high || t.medium || t.default; return b ? b.url : null; })(),
       });
     });
   }
@@ -75,5 +76,9 @@ module.exports = async function updateYouTube(old, next, at) {
     channel_views: Number(st.viewCount),
     videos: Number(st.videoCount),
   }]};
+  // The channel's name and picture, for the top of the page. YouTube's picture addresses don't run out.
+  const sn = c.snippet || {}, pic = sn.thumbnails || {};
+  const best = pic.high || pic.medium || pic.default;
+  next.sources.yt_profile = {rows: [{name: sn.title || null, handle: sn.customUrl || null, avatar: best ? best.url : null}]};
   return `YouTube: ${rows.length} Shorts, ${st.subscriberCount} subscribers, ${st.viewCount} channel views`;
 };

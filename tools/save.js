@@ -62,5 +62,25 @@ function save(old, next) {
   return nowCh;
 }
 
+// Saves a picture (a channel picture or a video thumbnail) into thumbs/, because the addresses
+// Instagram and TikTok give for them stop working after a while. Returns the file's path on the site,
+// or null when it could not be saved. keep=true leaves a file that is already there alone.
+async function savePic(url, name, keep) {
+  if (!url || !/^https:\/\//.test(String(url))) return null;
+  const rel = 'thumbs/' + name.replace(/[^\w.-]/g, '_') + '.jpg';
+  const file = path.join(root, rel);
+  if (keep && fs.existsSync(file)) return rel;
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+    const res = await fetch(url, {signal: ctl.signal}); clearTimeout(t);
+    if (!res.ok || !/^image\//.test(res.headers.get('content-type') || '')) return fs.existsSync(file) ? rel : null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (!buf.length || buf.length > 3 * 1024 * 1024) return fs.existsSync(file) ? rel : null;
+    fs.mkdirSync(path.dirname(file), {recursive: true});
+    if (!fs.existsSync(file) || !buf.equals(fs.readFileSync(file))) fs.writeFileSync(file, buf);
+    return rel;
+  } catch (e) { return fs.existsSync(file) ? rel : null; }
+}
+
 const nowIso = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
-module.exports = {readData, channelsOf, videosOf, readAt, save, nowIso};
+module.exports = {readData, channelsOf, videosOf, readAt, save, nowIso, savePic};

@@ -203,6 +203,12 @@ dash.calc('stories', {
       ['The lost and found', /lost and found/i],
       ['The city called Patryk', /cabbage|patryk/i],
       ['Everyone has a star', /\bstar\b|jar/i],
+      ['The goose, part 2', /yesterday|part 2/i],
+      ['The goose who dresses for tomorrow', /goose|tomorrow/i],
+      ['The cat who steals one sock', /sock|never a pair/i],
+      ['The owl who counts the lights', /\bowl\b|112 windows|counts the lights/i],
+      ['The reindeer who is never chosen', /reindeer|never chosen/i],
+      ['The baker and the extra loaf', /baker|loaf/i],
     ];
     const nameOf = (text) => {
       for (const [name, re] of STORIES) if (re.test(text || '')) return name;
@@ -210,14 +216,19 @@ dash.calc('stories', {
     };
     const byStory = new Map();
     const row = (name, when) => {
-      if (!byStory.has(name)) byStory.set(name, {story: name, first: when || null, youtube: null, instagram: null, tiktok: null, ig_view_rate: null, ig_avg_watch: null, tt_likes: null});
+      if (!byStory.has(name)) byStory.set(name, {story: name, first: when || null, last: when || null, youtube: null, instagram: null, tiktok: null, ig_view_rate: null, ig_avg_watch: null, tt_likes: null, yt_id: null, yt_title: null, ig_key: null, tt_key: null});
       const r = byStory.get(name);
       if (when && (!r.first || when < r.first)) r.first = when;
+      if (when && (!r.last || when > r.last)) r.last = when;
       return r;
     };
-    ytViews.forEach((v) => { const r = row(nameOf(v.title), v.published); r.youtube = (r.youtube || 0) + Number(v.views || 0); });
-    igReels.forEach((v) => { const r = row(nameOf(v.caption), v.published); r.instagram = (r.instagram || 0) + Number(v.views || 0); r.ig_view_rate = v.view_rate; r.ig_avg_watch = v.avg_watch_s == null ? null : Math.round(v.avg_watch_s * 10) / 10; });
-    ttVideos.forEach((v) => { const r = row(nameOf(v.caption), v.published); r.tiktok = (r.tiktok || 0) + Number(v.views || 0); r.tt_likes = (r.tt_likes || 0) + Number(v.likes || 0); });
+    // The video each card shows: the most watched one on each channel.
+    const keyOf = (t) => String(t || '').replace(/\D/g, '').slice(0, 14);
+    const best = {};
+    const pick = (r, ch, views, fn) => { const k = r.story + ch; if (best[k] == null || views > best[k]) { best[k] = views; fn(); } };
+    ytViews.forEach((v) => { const r = row(nameOf(v.title), v.published_at ? String(v.published_at).replace(/Z$/, '').slice(0, 19) : v.published); const n = Number(v.views || 0); r.youtube = (r.youtube || 0) + n; pick(r, 'yt', n, () => { r.yt_id = v.video_id || null; r.yt_title = v.title || null; }); });
+    igReels.forEach((v) => { const r = row(nameOf(v.caption), v.published); const n = Number(v.views || 0); r.instagram = (r.instagram || 0) + n; r.ig_view_rate = v.view_rate; r.ig_avg_watch = v.avg_watch_s == null ? null : Math.round(v.avg_watch_s * 10) / 10; pick(r, 'ig', n, () => { r.ig_key = keyOf(v.published); }); });
+    ttVideos.forEach((v) => { const r = row(nameOf(v.caption), v.published); const n = Number(v.views || 0); r.tiktok = (r.tiktok || 0) + n; r.tt_likes = (r.tt_likes || 0) + Number(v.likes || 0); pick(r, 'tt', n, () => { r.tt_key = keyOf(v.published); }); });
     return [...byStory.values()]
       .map((r) => ({...r, total: (r.youtube || 0) + (r.instagram || 0) + (r.tiktok || 0)}))
       .sort((a, b) => b.total - a.total);
@@ -254,4 +265,21 @@ dash.calc('failed', {
   title: 'Posts that did not go out',
   description: 'Counts the posts that Metricool marked as failed.',
   fn: (posts) => posts.filter((p) => p.status === 'ERROR').length
+});
+
+dash.calc('videocards', {
+  inputs: ['stories', 'ig_thumbs', 'tt_thumbs'],
+  title: 'One card per video',
+  description: 'Each story with a thumbnail (YouTube first, then Instagram, then TikTok) and its views on each channel, newest first.',
+  fn: (stories, igThumbs, ttThumbs) => {
+    const ig = new Map((igThumbs || []).map((t) => [String(t.key), t]));
+    const tt = new Map((ttThumbs || []).map((t) => [String(t.key), t]));
+    return stories.map((s) => {
+      const i = s.ig_key && ig.get(s.ig_key), t = s.tt_key && tt.get(s.tt_key);
+      const thumb = s.yt_id ? 'https://i.ytimg.com/vi/' + encodeURIComponent(s.yt_id) + '/hqdefault.jpg' : (i && i.file) || (t && t.file) || null;
+      const url = s.yt_id ? 'https://www.youtube.com/shorts/' + encodeURIComponent(s.yt_id) : (i && i.url) || (t && t.url) || null;
+      return {story: s.story, title: s.yt_title || s.story, when: s.first, newest: s.last, thumb, url,
+        youtube: s.youtube, instagram: s.instagram, tiktok: s.tiktok, total: s.total};
+    }).sort((a, b) => String(b.newest).localeCompare(String(a.newest)));
+  }
 });

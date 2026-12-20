@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-19T21:44:36Z",
+ "savedAt": "2026-12-20T01:12:17Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -243,9 +243,9 @@
      [
       "20261219202326",
       "A glove. Some keys. A whole tennis racket. 🐕 What would he bring you?",
-      193,
-      62.2,
-      10.945,
+      205,
+      63,
+      11.379,
       3
      ],
      [
@@ -261,7 +261,7 @@
       "He used to dress for tomorrow. Now he dresses for yesterday. 🪿 Part 2",
       183,
       46.6,
-      7.436,
+      7.409,
       5
      ],
      [
@@ -275,9 +275,9 @@
      [
       "20261216210732",
       "112 windows. Same order every night. Until tonight. 🦉 Would you have noticed?",
-      1597,
-      63.5,
-      22.878,
+      1598,
+      63.4,
+      22.857,
       33
      ],
      [
@@ -299,9 +299,9 @@
      [
       "20261213150821",
       "When it shouts, throw a cabbage. Would you have had one left?",
-      2128,
+      2129,
       73.9,
-      24.822,
+      24.806,
       70
      ],
      [
@@ -856,7 +856,7 @@
      "published": "2026-12-18",
      "published_at": "2026-12-18T21:28:17Z",
      "seconds": 45,
-     "views": 1491,
+     "views": 1501,
      "thumb": "https://i.ytimg.com/vi/gzZcjOqtR4Q/hqdefault.jpg"
     },
     {
@@ -883,7 +883,7 @@
      "published": "2026-12-16",
      "published_at": "2026-12-16T20:07:37Z",
      "seconds": 45,
-     "views": 1250,
+     "views": 1251,
      "thumb": "https://i.ytimg.com/vi/Z6bT6quzcO0/hqdefault.jpg"
     },
     {
@@ -928,7 +928,7 @@
      "published": "2026-12-19",
      "published_at": "2026-12-19T19:23:40Z",
      "seconds": 45,
-     "views": 918,
+     "views": 1177,
      "thumb": "https://i.ytimg.com/vi/yW9hM4xMA2g/hqdefault.jpg"
     }
    ]
@@ -936,9 +936,9 @@
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-19T21:44:36Z",
+     "at": "2026-12-20T01:12:17Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
-     "subscribers": 50,
+     "subscribers": 49,
      "channel_views": 27106,
      "videos": 14
     }
@@ -947,7 +947,7 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-19T21:44:36Z",
+     "at": "2026-12-20T01:12:17Z",
      "followers": 3,
      "posts": 14,
      "reels": 14
@@ -957,7 +957,7 @@
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-19T21:44:36Z",
+     "at": "2026-12-20T01:12:17Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -1109,23 +1109,23 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-19T18:53:55Z",
+  "savedAt": "2026-12-19T21:44:36Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 27175,
-    "followers": 48,
-    "videos": 13
+    "views": 28091,
+    "followers": 50,
+    "videos": 14
    },
    {
     "channel": "Instagram",
-    "views": 23729,
+    "views": 23923,
     "followers": 3,
-    "videos": 13
+    "videos": 14
    },
    {
     "channel": "TikTok",
-    "views": 1730,
+    "views": 1731,
     "followers": 3,
     "videos": 8
    }
@@ -3200,6 +3200,78 @@
     },
     "tt": {
      "20261213224916": 125,
+     "20261213150514": 146,
+     "20261213133139": 139,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 418,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-19T21:44:36Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 28091,
+     "followers": 50,
+     "videos": 14
+    },
+    {
+     "channel": "Instagram",
+     "views": 23923,
+     "followers": 3,
+     "videos": 14
+    },
+    {
+     "channel": "TikTok",
+     "views": 1731,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-19T21:44:36Z",
+    "ig": "2026-12-19T21:44:36Z",
+    "tt": "2026-12-19T21:44:36Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7240,
+     "K4nqz-U5VQg": 4339,
+     "_ZJHIjQ8vY0": 2214,
+     "6Fj0-BBtpgk": 1546,
+     "BZzQADwswmM": 1528,
+     "gzZcjOqtR4Q": 1491,
+     "yBfHiD6PVp0": 1405,
+     "hMf_eFrA9NE": 1289,
+     "Z6bT6quzcO0": 1250,
+     "xIIByurhVXY": 1230,
+     "3ZYqXNxzD78": 1225,
+     "WwmJ4-_yO-I": 1211,
+     "_BBaa0mvtk4": 1205,
+     "yW9hM4xMA2g": 918
+    },
+    "ig": {
+     "20261219202326": 193,
+     "20261218222825": 1726,
+     "20261217225227": 183,
+     "20261217215138": 298,
+     "20261216210732": 1597,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2128,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 126,
      "20261213150514": 146,
      "20261213133139": 139,
      "20261212210310": 150,

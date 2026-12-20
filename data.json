@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-20T15:48:50Z",
+ "savedAt": "2026-12-20T18:58:47Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -240,6 +240,14 @@
    },
    "answer": {
     "rows": [
+     [
+      "20261220195345",
+      "Everyone laughed at the weakest kid in the village. They had no idea.",
+      0,
+      100,
+      0,
+      0
+     ],
      [
       "20261219202326",
       "A glove. Some keys. A whole tennis racket. 🐕 What would he bring you?",
@@ -838,7 +846,7 @@
      "published": "2026-12-18",
      "published_at": "2026-12-18T21:28:17Z",
      "seconds": 45,
-     "views": 1577,
+     "views": 1582,
      "thumb": "https://i.ytimg.com/vi/gzZcjOqtR4Q/hqdefault.jpg"
     },
     {
@@ -847,7 +855,7 @@
      "published": "2026-12-19",
      "published_at": "2026-12-19T19:23:40Z",
      "seconds": 45,
-     "views": 1550,
+     "views": 1560,
      "thumb": "https://i.ytimg.com/vi/yW9hM4xMA2g/hqdefault.jpg"
     },
     {
@@ -930,34 +938,43 @@
      "seconds": 51,
      "views": 1205,
      "thumb": "https://i.ytimg.com/vi/_BBaa0mvtk4/hqdefault.jpg"
+    },
+    {
+     "title": "The Weakest Kid in the Village",
+     "video_id": "lKe50paCy3k",
+     "published": "2026-12-20",
+     "published_at": "2026-12-20T18:52:29Z",
+     "seconds": 54,
+     "views": 36,
+     "thumb": "https://i.ytimg.com/vi/lKe50paCy3k/hqdefault.jpg"
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-20T15:48:50Z",
+     "at": "2026-12-20T18:58:47Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 50,
      "channel_views": 28787,
-     "videos": 14
+     "videos": 15
     }
    ]
   },
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-20T15:48:50Z",
+     "at": "2026-12-20T18:58:47Z",
      "followers": 3,
-     "posts": 14,
-     "reels": 14
+     "posts": 15,
+     "reels": 15
     }
    ]
   },
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-20T15:48:50Z",
+     "at": "2026-12-20T18:58:47Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -1044,6 +1061,11 @@
      "key": "20261219202326",
      "file": "thumbs/ig-20261219202326.jpg",
      "url": "https://www.instagram.com/reel/DhJEclQhCxO/"
+    },
+    {
+     "key": "20261220195345",
+     "file": "thumbs/ig-20261220195345.jpg",
+     "url": "https://www.instagram.com/reel/DhLl0sZNQ-I/"
     }
    ]
   },
@@ -1109,12 +1131,12 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-20T13:01:23Z",
+  "savedAt": "2026-12-20T15:48:50Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 28802,
-    "followers": 49,
+    "views": 28818,
+    "followers": 50,
     "videos": 14
    },
    {
@@ -3605,6 +3627,78 @@
      "gzZcjOqtR4Q": 1573,
      "6Fj0-BBtpgk": 1546,
      "yW9hM4xMA2g": 1539,
+     "BZzQADwswmM": 1528,
+     "yBfHiD6PVp0": 1405,
+     "hMf_eFrA9NE": 1289,
+     "Z6bT6quzcO0": 1251,
+     "xIIByurhVXY": 1233,
+     "3ZYqXNxzD78": 1225,
+     "WwmJ4-_yO-I": 1215,
+     "_BBaa0mvtk4": 1205
+    },
+    "ig": {
+     "20261219202326": 226,
+     "20261218222825": 1728,
+     "20261217225227": 183,
+     "20261217215138": 298,
+     "20261216210732": 1598,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2129,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 126,
+     "20261213150514": 146,
+     "20261213133139": 139,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 418,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-20T15:48:50Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 28818,
+     "followers": 50,
+     "videos": 14
+    },
+    {
+     "channel": "Instagram",
+     "views": 23960,
+     "followers": 3,
+     "videos": 14
+    },
+    {
+     "channel": "TikTok",
+     "views": 1731,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-20T15:48:50Z",
+    "ig": "2026-12-20T15:48:50Z",
+    "tt": "2026-12-20T15:48:50Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7240,
+     "K4nqz-U5VQg": 4340,
+     "_ZJHIjQ8vY0": 2214,
+     "gzZcjOqtR4Q": 1577,
+     "yW9hM4xMA2g": 1550,
+     "6Fj0-BBtpgk": 1546,
      "BZzQADwswmM": 1528,
      "yBfHiD6PVp0": 1405,
      "hMf_eFrA9NE": 1289,

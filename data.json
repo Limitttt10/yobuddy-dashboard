@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-20T07:05:33Z",
+ "savedAt": "2026-12-20T09:48:04Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -243,9 +243,9 @@
      [
       "20261219202326",
       "A glove. Some keys. A whole tennis racket. 🐕 What would he bring you?",
-      221,
-      60.9,
-      11.577,
+      225,
+      61.3,
+      11.859,
       3
      ],
      [
@@ -833,6 +833,15 @@
      "thumb": "https://i.ytimg.com/vi/_ZJHIjQ8vY0/hqdefault.jpg"
     },
     {
+     "title": "The Baker Who Bakes One Loaf Too Many",
+     "video_id": "gzZcjOqtR4Q",
+     "published": "2026-12-18",
+     "published_at": "2026-12-18T21:28:17Z",
+     "seconds": 45,
+     "views": 1558,
+     "thumb": "https://i.ytimg.com/vi/gzZcjOqtR4Q/hqdefault.jpg"
+    },
+    {
      "title": "In this town, the cistern wall sings. If it sings your name, answer fast",
      "video_id": "6Fj0-BBtpgk",
      "published": "2026-12-11",
@@ -840,15 +849,6 @@
      "seconds": 41,
      "views": 1546,
      "thumb": "https://i.ytimg.com/vi/6Fj0-BBtpgk/hqdefault.jpg"
-    },
-    {
-     "title": "The Baker Who Bakes One Loaf Too Many",
-     "video_id": "gzZcjOqtR4Q",
-     "published": "2026-12-18",
-     "published_at": "2026-12-18T21:28:17Z",
-     "seconds": 45,
-     "views": 1540,
-     "thumb": "https://i.ytimg.com/vi/gzZcjOqtR4Q/hqdefault.jpg"
     },
     {
      "title": "Every Class Photo in My Town Has One Extra Kid",
@@ -865,7 +865,7 @@
      "published": "2026-12-19",
      "published_at": "2026-12-19T19:23:40Z",
      "seconds": 45,
-     "views": 1408,
+     "views": 1467,
      "thumb": "https://i.ytimg.com/vi/yW9hM4xMA2g/hqdefault.jpg"
     },
     {
@@ -901,7 +901,7 @@
      "published": "2026-12-17",
      "published_at": "2026-12-17T20:53:20Z",
      "seconds": 45,
-     "views": 1230,
+     "views": 1233,
      "thumb": "https://i.ytimg.com/vi/xIIByurhVXY/hqdefault.jpg"
     },
     {
@@ -936,7 +936,7 @@
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-20T07:05:33Z",
+     "at": "2026-12-20T09:48:04Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 49,
      "channel_views": 27106,
@@ -947,7 +947,7 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-20T07:05:33Z",
+     "at": "2026-12-20T09:48:04Z",
      "followers": 3,
      "posts": 14,
      "reels": 14
@@ -957,7 +957,7 @@
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-20T07:05:33Z",
+     "at": "2026-12-20T09:48:04Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -1109,17 +1109,17 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-20T03:53:32Z",
+  "savedAt": "2026-12-20T07:05:33Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 28428,
+    "views": 28634,
     "followers": 49,
     "videos": 14
    },
    {
     "channel": "Instagram",
-    "views": 23950,
+    "views": 23955,
     "followers": 3,
     "videos": 14
    },
@@ -3400,6 +3400,78 @@
     },
     "ig": {
      "20261219202326": 216,
+     "20261218222825": 1728,
+     "20261217225227": 183,
+     "20261217215138": 298,
+     "20261216210732": 1598,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2129,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 126,
+     "20261213150514": 146,
+     "20261213133139": 139,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 418,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-20T07:05:33Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 28634,
+     "followers": 49,
+     "videos": 14
+    },
+    {
+     "channel": "Instagram",
+     "views": 23955,
+     "followers": 3,
+     "videos": 14
+    },
+    {
+     "channel": "TikTok",
+     "views": 1731,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-20T07:05:33Z",
+    "ig": "2026-12-20T07:05:33Z",
+    "tt": "2026-12-20T07:05:33Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7240,
+     "K4nqz-U5VQg": 4339,
+     "_ZJHIjQ8vY0": 2214,
+     "6Fj0-BBtpgk": 1546,
+     "gzZcjOqtR4Q": 1540,
+     "BZzQADwswmM": 1528,
+     "yW9hM4xMA2g": 1408,
+     "yBfHiD6PVp0": 1405,
+     "hMf_eFrA9NE": 1289,
+     "Z6bT6quzcO0": 1251,
+     "xIIByurhVXY": 1230,
+     "3ZYqXNxzD78": 1225,
+     "WwmJ4-_yO-I": 1214,
+     "_BBaa0mvtk4": 1205
+    },
+    "ig": {
+     "20261219202326": 221,
      "20261218222825": 1728,
      "20261217225227": 183,
      "20261217215138": 298,

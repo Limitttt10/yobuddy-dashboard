@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-20T21:56:39Z",
+ "savedAt": "2026-12-21T01:42:44Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -243,9 +243,9 @@
      [
       "20261220195345",
       "Everyone laughed at the weakest kid in the village. They had no idea.",
-      161,
+      194,
       61.3,
-      9.883,
+      10.132,
       1
      ],
      [
@@ -819,7 +819,7 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T14:05:36Z",
      "seconds": 59,
-     "views": 7240,
+     "views": 7242,
      "thumb": "https://i.ytimg.com/vi/z7tzDEHo9rU/hqdefault.jpg"
     },
     {
@@ -828,7 +828,7 @@
      "published": "2026-12-12",
      "published_at": "2026-12-12T19:09:09Z",
      "seconds": 45,
-     "views": 4340,
+     "views": 4344,
      "thumb": "https://i.ytimg.com/vi/K4nqz-U5VQg/hqdefault.jpg"
     },
     {
@@ -837,7 +837,7 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T21:50:15Z",
      "seconds": 53,
-     "views": 2214,
+     "views": 2217,
      "thumb": "https://i.ytimg.com/vi/_ZJHIjQ8vY0/hqdefault.jpg"
     },
     {
@@ -846,7 +846,7 @@
      "published": "2026-12-19",
      "published_at": "2026-12-19T19:23:40Z",
      "seconds": 45,
-     "views": 1629,
+     "views": 1650,
      "thumb": "https://i.ytimg.com/vi/yW9hM4xMA2g/hqdefault.jpg"
     },
     {
@@ -855,7 +855,7 @@
      "published": "2026-12-18",
      "published_at": "2026-12-18T21:28:17Z",
      "seconds": 45,
-     "views": 1583,
+     "views": 1593,
      "thumb": "https://i.ytimg.com/vi/gzZcjOqtR4Q/hqdefault.jpg"
     },
     {
@@ -864,7 +864,7 @@
      "published": "2026-12-11",
      "published_at": "2026-12-11T19:16:56Z",
      "seconds": 41,
-     "views": 1546,
+     "views": 1551,
      "thumb": "https://i.ytimg.com/vi/6Fj0-BBtpgk/hqdefault.jpg"
     },
     {
@@ -873,7 +873,7 @@
      "published": "2026-12-12",
      "published_at": "2026-12-12T18:08:12Z",
      "seconds": 47,
-     "views": 1528,
+     "views": 1531,
      "thumb": "https://i.ytimg.com/vi/BZzQADwswmM/hqdefault.jpg"
     },
     {
@@ -882,7 +882,7 @@
      "published": "2026-12-15",
      "published_at": "2026-12-15T20:29:11Z",
      "seconds": 45,
-     "views": 1405,
+     "views": 1409,
      "thumb": "https://i.ytimg.com/vi/yBfHiD6PVp0/hqdefault.jpg"
     },
     {
@@ -891,7 +891,7 @@
      "published": "2026-12-15",
      "published_at": "2026-12-15T21:00:03Z",
      "seconds": 52,
-     "views": 1289,
+     "views": 1292,
      "thumb": "https://i.ytimg.com/vi/hMf_eFrA9NE/hqdefault.jpg"
     },
     {
@@ -900,7 +900,7 @@
      "published": "2026-12-16",
      "published_at": "2026-12-16T20:07:37Z",
      "seconds": 45,
-     "views": 1251,
+     "views": 1255,
      "thumb": "https://i.ytimg.com/vi/Z6bT6quzcO0/hqdefault.jpg"
     },
     {
@@ -909,7 +909,7 @@
      "published": "2026-12-17",
      "published_at": "2026-12-17T20:53:20Z",
      "seconds": 45,
-     "views": 1233,
+     "views": 1241,
      "thumb": "https://i.ytimg.com/vi/xIIByurhVXY/hqdefault.jpg"
     },
     {
@@ -918,7 +918,7 @@
      "published": "2026-12-12",
      "published_at": "2026-12-12T15:08:52Z",
      "seconds": 61,
-     "views": 1225,
+     "views": 1229,
      "thumb": "https://i.ytimg.com/vi/3ZYqXNxzD78/hqdefault.jpg"
     },
     {
@@ -927,7 +927,7 @@
      "published": "2026-12-17",
      "published_at": "2026-12-17T20:52:17Z",
      "seconds": 45,
-     "views": 1215,
+     "views": 1221,
      "thumb": "https://i.ytimg.com/vi/WwmJ4-_yO-I/hqdefault.jpg"
     },
     {
@@ -936,7 +936,7 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T11:00:27Z",
      "seconds": 51,
-     "views": 1205,
+     "views": 1208,
      "thumb": "https://i.ytimg.com/vi/_BBaa0mvtk4/hqdefault.jpg"
     },
     {
@@ -945,7 +945,7 @@
      "published": "2026-12-20",
      "published_at": "2026-12-20T18:52:29Z",
      "seconds": 54,
-     "views": 914,
+     "views": 1136,
      "thumb": "https://i.ytimg.com/vi/lKe50paCy3k/hqdefault.jpg"
     }
    ]
@@ -953,7 +953,7 @@
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-20T21:56:39Z",
+     "at": "2026-12-21T01:42:44Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 52,
      "channel_views": 28787,
@@ -964,7 +964,7 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-20T21:56:39Z",
+     "at": "2026-12-21T01:42:44Z",
      "followers": 3,
      "posts": 15,
      "reels": 15
@@ -974,7 +974,7 @@
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-20T21:56:39Z",
+     "at": "2026-12-21T01:42:44Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -1131,17 +1131,17 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-20T18:58:47Z",
+  "savedAt": "2026-12-20T21:56:39Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 28869,
-    "followers": 50,
+    "views": 29817,
+    "followers": 52,
     "videos": 15
    },
    {
     "channel": "Instagram",
-    "views": 23960,
+    "views": 24123,
     "followers": 3,
     "videos": 15
    },
@@ -3791,6 +3791,80 @@
      "20261215211104": 1596,
      "20261213225053": 1998,
      "20261213150821": 2129,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2627,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 126,
+     "20261213150514": 146,
+     "20261213133139": 139,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 418,
+     "20261212160814": 436,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-20T21:56:39Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 29817,
+     "followers": 52,
+     "videos": 15
+    },
+    {
+     "channel": "Instagram",
+     "views": 24123,
+     "followers": 3,
+     "videos": 15
+    },
+    {
+     "channel": "TikTok",
+     "views": 1731,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-20T21:56:39Z",
+    "ig": "2026-12-20T21:56:39Z",
+    "tt": "2026-12-20T21:56:39Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7240,
+     "K4nqz-U5VQg": 4340,
+     "_ZJHIjQ8vY0": 2214,
+     "yW9hM4xMA2g": 1629,
+     "gzZcjOqtR4Q": 1583,
+     "6Fj0-BBtpgk": 1546,
+     "BZzQADwswmM": 1528,
+     "yBfHiD6PVp0": 1405,
+     "hMf_eFrA9NE": 1289,
+     "Z6bT6quzcO0": 1251,
+     "xIIByurhVXY": 1233,
+     "3ZYqXNxzD78": 1225,
+     "WwmJ4-_yO-I": 1215,
+     "_BBaa0mvtk4": 1205,
+     "lKe50paCy3k": 914
+    },
+    "ig": {
+     "20261220195345": 161,
+     "20261219202326": 226,
+     "20261218222825": 1728,
+     "20261217225227": 183,
+     "20261217215138": 298,
+     "20261216210732": 1598,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2131,
      "20261213133251": 2622,
      "20261212210622": 2651,
      "20261212200954": 2177,

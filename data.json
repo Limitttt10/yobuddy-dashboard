@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-22T04:00:22Z",
+ "savedAt": "2026-12-22T07:24:40Z",
  "metricoolAt": "2026-12-15T18:50:00Z",
  "sources": {
   "yt_daily": {
@@ -819,7 +819,7 @@
      "published": "2026-12-13",
      "published_at": "2026-12-13T14:05:36Z",
      "seconds": 59,
-     "views": 7242,
+     "views": 7244,
      "thumb": "https://i.ytimg.com/vi/z7tzDEHo9rU/hqdefault.jpg"
     },
     {
@@ -846,7 +846,7 @@
      "published": "2026-12-19",
      "published_at": "2026-12-19T19:23:40Z",
      "seconds": 45,
-     "views": 1797,
+     "views": 1805,
      "thumb": "https://i.ytimg.com/vi/yW9hM4xMA2g/hqdefault.jpg"
     },
     {
@@ -855,7 +855,7 @@
      "published": "2026-12-18",
      "published_at": "2026-12-18T21:28:17Z",
      "seconds": 45,
-     "views": 1598,
+     "views": 1599,
      "thumb": "https://i.ytimg.com/vi/gzZcjOqtR4Q/hqdefault.jpg"
     },
     {
@@ -893,6 +893,15 @@
      "seconds": 52,
      "views": 1292,
      "thumb": "https://i.ytimg.com/vi/hMf_eFrA9NE/hqdefault.jpg"
+    },
+    {
+     "title": "The Weakest Kid in the Village",
+     "video_id": "lKe50paCy3k",
+     "published": "2026-12-20",
+     "published_at": "2026-12-20T18:52:29Z",
+     "seconds": 54,
+     "views": 1271,
+     "thumb": "https://i.ytimg.com/vi/lKe50paCy3k/hqdefault.jpg"
     },
     {
      "title": "The Owl Who Counts the Lights",
@@ -938,22 +947,13 @@
      "seconds": 51,
      "views": 1208,
      "thumb": "https://i.ytimg.com/vi/_BBaa0mvtk4/hqdefault.jpg"
-    },
-    {
-     "title": "The Weakest Kid in the Village",
-     "video_id": "lKe50paCy3k",
-     "published": "2026-12-20",
-     "published_at": "2026-12-20T18:52:29Z",
-     "seconds": 54,
-     "views": 1150,
-     "thumb": "https://i.ytimg.com/vi/lKe50paCy3k/hqdefault.jpg"
     }
    ]
   },
   "yt_api": {
    "rows": [
     {
-     "at": "2026-12-22T04:00:22Z",
+     "at": "2026-12-22T07:24:40Z",
      "channel_id": "UCwYi9x3UP7wv7XOIF9wFFQQ",
      "subscribers": 52,
      "channel_views": 30283,
@@ -964,7 +964,7 @@
   "ig_api": {
    "rows": [
     {
-     "at": "2026-12-22T04:00:22Z",
+     "at": "2026-12-22T07:24:40Z",
      "followers": 3,
      "posts": 15,
      "reels": 15
@@ -974,7 +974,7 @@
   "tt_api": {
    "rows": [
     {
-     "at": "2026-12-22T04:00:22Z",
+     "at": "2026-12-22T07:24:40Z",
      "followers": 3,
      "likes": 56,
      "videos": 8
@@ -1131,23 +1131,23 @@
   }
  },
  "previous": {
-  "savedAt": "2026-12-22T01:19:47Z",
+  "savedAt": "2026-12-22T04:00:22Z",
   "channels": [
    {
     "channel": "YouTube",
-    "views": 30282,
+    "views": 30287,
     "followers": 52,
     "videos": 15
    },
    {
     "channel": "Instagram",
-    "views": 24203,
+    "views": 24204,
     "followers": 3,
     "videos": 15
    },
    {
     "channel": "TikTok",
-    "views": 1732,
+    "views": 1733,
     "followers": 3,
     "videos": 8
    }
@@ -4545,6 +4545,80 @@
      "20261212210310": 150,
      "20261212200817": 168,
      "20261212190424": 418,
+     "20261212160814": 437,
+     "20261211210013": 148
+    }
+   }
+  },
+  {
+   "savedAt": "2026-12-22T04:00:22Z",
+   "channels": [
+    {
+     "channel": "YouTube",
+     "views": 30287,
+     "followers": 52,
+     "videos": 15
+    },
+    {
+     "channel": "Instagram",
+     "views": 24204,
+     "followers": 3,
+     "videos": 15
+    },
+    {
+     "channel": "TikTok",
+     "views": 1733,
+     "followers": 3,
+     "videos": 8
+    }
+   ],
+   "at": {
+    "yt": "2026-12-22T04:00:22Z",
+    "ig": "2026-12-22T04:00:22Z",
+    "tt": "2026-12-22T04:00:22Z"
+   },
+   "v": {
+    "yt": {
+     "z7tzDEHo9rU": 7242,
+     "K4nqz-U5VQg": 4345,
+     "_ZJHIjQ8vY0": 2217,
+     "yW9hM4xMA2g": 1797,
+     "gzZcjOqtR4Q": 1598,
+     "6Fj0-BBtpgk": 1551,
+     "BZzQADwswmM": 1531,
+     "yBfHiD6PVp0": 1409,
+     "hMf_eFrA9NE": 1292,
+     "Z6bT6quzcO0": 1255,
+     "xIIByurhVXY": 1241,
+     "3ZYqXNxzD78": 1229,
+     "WwmJ4-_yO-I": 1222,
+     "_BBaa0mvtk4": 1208,
+     "lKe50paCy3k": 1150
+    },
+    "ig": {
+     "20261220195345": 237,
+     "20261219202326": 226,
+     "20261218222825": 1728,
+     "20261217225227": 183,
+     "20261217215138": 298,
+     "20261216210732": 1598,
+     "20261215211104": 1596,
+     "20261213225053": 1998,
+     "20261213150821": 2132,
+     "20261213133251": 2622,
+     "20261212210622": 2651,
+     "20261212200954": 2177,
+     "20261212191051": 2631,
+     "20261212161037": 1985,
+     "20261211220654": 2142
+    },
+    "tt": {
+     "20261213224916": 126,
+     "20261213150514": 146,
+     "20261213133139": 139,
+     "20261212210310": 150,
+     "20261212200817": 168,
+     "20261212190424": 419,
      "20261212160814": 437,
      "20261211210013": 148
     }
